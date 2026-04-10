@@ -1,0 +1,119 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+/// Profil principal (identité, bio, liens)
+model Profile {
+  id          String   @id @default(cuid())
+  name        String
+  title       String
+  bio         String   @db.Text
+  valuesText  String?  @db.Text
+  workMethod  String?  @db.Text
+  photoUrl    String?
+  email       String?
+  linkedin    String?
+  github      String?
+  behance     String?
+  dribbble    String?
+  updatedAt   DateTime @updatedAt
+}
+
+model Skill {
+  id       String @id @default(cuid())
+  label    String
+  category String
+  order    Int    @default(0)
+}
+
+model Project {
+  id           String         @id @default(cuid())
+  slug         String         @unique
+  title        String
+  description  String         @db.Text
+  stack        Json
+  role         String?
+  results      String?        @db.Text
+  demoUrl      String?
+  repoUrl      String?
+  caseStudyUrl String?
+  category     String
+  published    Boolean        @default(true)
+  order        Int            @default(0)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  images       ProjectImage[]
+}
+
+model ProjectImage {
+  id        String  @id @default(cuid())
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  url       String
+  alt       String?
+  caption   String?
+  order     Int     @default(0)
+}
+
+model Design {
+  id          String        @id @default(cuid())
+  slug        String        @unique
+  title       String
+  description String?       @db.Text
+  tags        Json?
+  published   Boolean       @default(true)
+  order       Int           @default(0)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  images      DesignImage[]
+}
+
+model DesignImage {
+  id       String @id @default(cuid())
+  designId String
+  design   Design @relation(fields: [designId], references: [id], onDelete: Cascade)
+  url      String
+  alt      String?
+  caption  String?
+  order    Int    @default(0)
+}
+
+/// Fichiers CV : un seul actif à la fois (logique applicative)
+model CvFile {
+  id        String   @id @default(cuid())
+  fileUrl   String
+  fileName  String
+  version   String?
+  isActive  Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String
+  message   String   @db.Text
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Service {
+  id          String @id @default(cuid())
+  title       String
+  description String @db.Text
+  order       Int    @default(0)
+}
+
+/// Textes des pages statiques (mentions légales, confidentialité) — éditables en admin.
+model StaticPage {
+  slug      String   @id
+  bodyFr    String   @db.LongText
+  bodyEn    String   @db.LongText
+  updatedAt DateTime @updatedAt
+}

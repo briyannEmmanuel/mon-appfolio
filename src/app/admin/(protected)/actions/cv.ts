@@ -1,0 +1,62 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { prisma } from "@/lib/db/client";
+import { assertAdmin } from "@/lib/auth/admin-guard";
+
+export async function setActiveCv(formData: FormData) {
+  await assertAdmin();
+
+  const fileUrl = String(formData.get("fileUrl") ?? "").trim();
+  const fileName = String(formData.get("fileName") ?? "").trim();
+  const version = String(formData.get("version") ?? "").trim();
+
+  if (!fileUrl || !fileName) {
+    throw new Error("URL du fichier et nom de téléchargement obligatoires.");
+  }
+
+  await prisma.$transaction([
+    prisma.cvFile.updateMany({ data: { isActive: false } }),
+    prisma.cvFile.create({
+      data: {
+        fileUrl,
+        fileName,
+        version: version || null,
+        isActive: true,
+      },
+    }),
+  ]);
+
+  revalidatePath("/cv");
+  revalidatePath("/");
+  revalidatePath("/admin/cv");
+  redirect("/admin/cv");
+}
+
+export async function setActiveCvById(formData: FormData) {
+  await assertAdmin();
+  const id = String(formData.get("id") ?? "");
+  if (!id) throw new Error("ID manquant.");
+
+  await prisma.$transaction([
+    prisma.cvFile.updateMany({ data: { isActive: false } }),
+    prisma.cvFile.update({ where: { id }, data: { isActive: true } }),
+  ]);
+
+  revalidatePath("/cv");
+  revalidatePath("/");
+  revalidatePath("/admin/cv");
+  redirect("/admin/cv");
+}
+
+export async function deleteCvFile(formData: FormData) {
+  await assertAdmin();
+  const id = String(formData.get("id") ?? "");
+  if (!id) throw new Error("ID manquant.");
+  await prisma.cvFile.delete({ where: { id } });
+  revalidatePath("/cv");
+  revalidatePath("/");
+  revalidatePath("/admin/cv");
+  redirect("/admin/cv");
+}

@@ -1,0 +1,22 @@
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: portefolio
+      MYSQL_USER: portefolio
+      MYSQL_PASSWORD: portefolio
+      MYSQL_ROOT_PASSWORD: portefolio_root
+    ports:
+      - "3307:3306"
+    volumes:
+      - portefolio_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pportefolio_root"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+volumes:
+  portefolio_mysql_data:
