@@ -6,8 +6,6 @@ export type Dictionary = {
     openMenu: string;
     closeMenu: string;
     languageSelect: string;
-    themeUseLight: string;
-    themeUseDark: string;
   };
   nav: {
     home: string;
@@ -151,8 +149,6 @@ const fr: Dictionary = {
     openMenu: "Ouvrir le menu",
     closeMenu: "Fermer le menu",
     languageSelect: "Langue du site",
-    themeUseLight: "Passer en mode clair",
-    themeUseDark: "Passer en mode sombre",
   },
   nav: {
     home: "Accueil",
@@ -342,8 +338,6 @@ const en: Dictionary = {
     openMenu: "Open menu",
     closeMenu: "Close menu",
     languageSelect: "Site language",
-    themeUseLight: "Switch to light mode",
-    themeUseDark: "Switch to dark mode",
   },
   nav: {
     home: "Home",

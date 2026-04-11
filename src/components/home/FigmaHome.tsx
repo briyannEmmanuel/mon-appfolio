@@ -27,10 +27,10 @@ import {
 function sectionIntro(subtitle: string, title: string, description: string, className = "") {
   return (
     <div className={`mb-16 text-center ${className}`}>
-      <span className="text-sm font-semibold tracking-wider text-sky-600 uppercase dark:text-sky-400">{subtitle}</span>
-      <h2 className="mt-2 mb-4 text-4xl font-bold text-slate-900 lg:text-5xl dark:text-white">{title}</h2>
+      <span className="text-sm font-semibold tracking-wider text-sky-600 uppercase">{subtitle}</span>
+      <h2 className="mt-2 mb-4 text-4xl font-bold text-slate-900 lg:text-5xl">{title}</h2>
       {description ? (
-        <p className="mx-auto max-w-3xl text-xl text-slate-600 dark:text-slate-300">{description}</p>
+        <p className="mx-auto max-w-3xl text-xl text-slate-600">{description}</p>
       ) : null}
     </div>
   );
@@ -161,44 +161,44 @@ export function FigmaHome({ locale, dictionary, profile, cv, projects, designs, 
   const contactEmail = mail || c.contact.emailValue;
 
   return (
-    <div className="relative">
+    <div className="relative bg-white text-slate-900">
       {/* Hero */}
       <section
         id="hero"
-        className="relative flex min-h-[calc(100dvh-4.5rem)] items-center justify-center overflow-hidden border-b border-slate-200/80 bg-gradient-to-br from-slate-50 via-sky-50 to-blue-50 dark:border-slate-800/80 dark:from-slate-950 dark:via-slate-900 dark:to-slate-900"
+        className="relative flex min-h-[calc(100dvh-4.5rem)] items-center justify-center overflow-hidden border-b border-slate-200/80 bg-white"
       >
-        <div className="pointer-events-none absolute inset-0 opacity-20 dark:opacity-30" aria-hidden>
-          <div className="animate-home-blob absolute top-20 left-20 h-72 w-72 rounded-full bg-sky-400 mix-blend-multiply blur-3xl filter dark:bg-sky-500" />
-          <div className="animate-home-blob home-blob-delay-2 absolute top-40 right-20 h-72 w-72 rounded-full bg-blue-400 mix-blend-multiply blur-3xl filter dark:bg-blue-500" />
-          <div className="animate-home-blob home-blob-delay-4 absolute bottom-20 left-1/2 h-72 -translate-x-1/2 rounded-full bg-cyan-400 mix-blend-multiply blur-3xl filter dark:bg-cyan-500" />
+        <div className="pointer-events-none absolute inset-0 opacity-40" aria-hidden>
+          <div className="animate-home-blob absolute top-20 left-20 h-72 w-72 rounded-full bg-sky-100 blur-3xl filter" />
+          <div className="animate-home-blob home-blob-delay-2 absolute top-40 right-20 h-72 w-72 rounded-full bg-blue-100 blur-3xl filter" />
+          <div className="animate-home-blob home-blob-delay-4 absolute bottom-20 left-1/2 h-72 -translate-x-1/2 rounded-full bg-cyan-100 blur-3xl filter" />
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-16">
           <div className="flex flex-col items-center gap-12 lg:flex-row lg:items-center">
             <div className="flex-1 space-y-8 text-center lg:text-left">
-              <div className="inline-block rounded-full border border-sky-300 bg-sky-100 px-4 py-2 dark:border-sky-700 dark:bg-sky-950/80">
-                <span className="text-sm text-sky-800 dark:text-sky-200">{heroBadge}</span>
+              <div className="inline-block rounded-full border border-sky-300 bg-sky-100 px-4 py-2">
+                <span className="text-sm text-sky-800">{heroBadge}</span>
               </div>
 
               <h1 className="text-5xl font-bold tracking-tight md:text-6xl lg:text-7xl">
-                <span className="mb-2 block text-slate-800 dark:text-white">{c.hero.greeting}</span>
-                <span className="block text-6xl text-sky-600 md:text-7xl lg:text-8xl dark:text-sky-400">{heroName}</span>
+                <span className="mb-2 block text-slate-800">{c.hero.greeting}</span>
+                <span className="block text-6xl text-sky-600 md:text-7xl lg:text-8xl">{heroName}</span>
               </h1>
 
-              <p className="mx-auto max-w-2xl text-xl leading-relaxed text-slate-600 lg:mx-0 dark:text-slate-300">
+              <p className="mx-auto max-w-2xl text-xl leading-relaxed text-slate-600 lg:mx-0">
                 {heroBio}
               </p>
 
               <div className="flex flex-wrap justify-center gap-4 lg:justify-start">
                 <a
                   href="#projects"
-                  className="inline-flex items-center justify-center rounded-lg bg-sky-600 px-8 py-4 text-sm font-semibold text-white shadow-lg transition hover:scale-105 hover:bg-sky-700 dark:bg-sky-500 dark:hover:bg-sky-600"
+                  className="inline-flex items-center justify-center rounded-lg bg-sky-600 px-8 py-4 text-sm font-semibold text-white shadow-lg transition hover:scale-105 hover:bg-sky-700"
                 >
                   {c.hero.projectsBtn}
                 </a>
                 <a
                   href="#contact"
-                  className="inline-flex items-center justify-center rounded-lg border-2 border-sky-600 bg-white px-8 py-4 text-sm font-semibold text-sky-600 transition hover:bg-sky-50 dark:border-sky-500 dark:bg-slate-800 dark:text-sky-400 dark:hover:bg-slate-700"
+                  className="inline-flex items-center justify-center rounded-lg border-2 border-sky-600 bg-white px-8 py-4 text-sm font-semibold text-sky-600 transition hover:bg-sky-50"
                 >
                   {c.hero.contactBtn}
                 </a>
@@ -208,32 +208,32 @@ export function FigmaHome({ locale, dictionary, profile, cv, projects, designs, 
                 <a
                   href={gh || "#"}
                   {...(gh ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="flex h-12 w-12 items-center justify-center rounded-lg border border-slate-200 bg-white transition hover:scale-110 hover:border-sky-400 hover:bg-sky-50 dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700"
+                  className="flex h-12 w-12 items-center justify-center rounded-lg border border-slate-200 bg-white transition hover:scale-110 hover:border-sky-400 hover:bg-sky-50"
                   aria-label="GitHub"
                 >
-                  <IconGithub className="text-slate-700 dark:text-slate-300" />
+                  <IconGithub className="text-slate-700" />
                 </a>
                 <a
                   href={li || "#"}
                   {...(li ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="flex h-12 w-12 items-center justify-center rounded-lg border border-slate-200 bg-white transition hover:scale-110 hover:border-sky-400 hover:bg-sky-50 dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700"
+                  className="flex h-12 w-12 items-center justify-center rounded-lg border border-slate-200 bg-white transition hover:scale-110 hover:border-sky-400 hover:bg-sky-50"
                   aria-label="LinkedIn"
                 >
-                  <IconLinkedin className="text-slate-700 dark:text-slate-300" />
+                  <IconLinkedin className="text-slate-700" />
                 </a>
                 <a
                   href={mail ? `mailto:${mail}` : "#"}
-                  className="flex h-12 w-12 items-center justify-center rounded-lg border border-slate-200 bg-white transition hover:scale-110 hover:border-sky-400 hover:bg-sky-50 dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700"
+                  className="flex h-12 w-12 items-center justify-center rounded-lg border border-slate-200 bg-white transition hover:scale-110 hover:border-sky-400 hover:bg-sky-50"
                   aria-label="Email"
                 >
-                  <IconMail className="h-5 w-5 text-slate-700 dark:text-slate-300" />
+                  <IconMail className="h-5 w-5 text-slate-700" />
                 </a>
                 {behance ? (
                   <a
                     href={behance}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex h-12 w-12 items-center justify-center rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 transition hover:scale-110 hover:border-sky-400 hover:bg-sky-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                    className="flex h-12 w-12 items-center justify-center rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 transition hover:scale-110 hover:border-sky-400 hover:bg-sky-50"
                     aria-label="Behance"
                   >
                     Be
@@ -244,7 +244,7 @@ export function FigmaHome({ locale, dictionary, profile, cv, projects, designs, 
                     href={dribbble}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex h-12 w-12 items-center justify-center rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 transition hover:scale-110 hover:border-sky-400 hover:bg-sky-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                    className="flex h-12 w-12 items-center justify-center rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 transition hover:scale-110 hover:border-sky-400 hover:bg-sky-50"
                     aria-label="Dribbble"
                   >
                     Dr
@@ -254,8 +254,8 @@ export function FigmaHome({ locale, dictionary, profile, cv, projects, designs, 
             </div>
 
             <div className="relative w-full max-w-md flex-1">
-              <div aria-hidden className="absolute inset-0 rotate-6 rounded-3xl bg-sky-400 dark:bg-sky-500" />
-              <div className="relative overflow-hidden rounded-3xl border-4 border-white shadow-2xl dark:border-slate-800">
+              <div aria-hidden className="absolute inset-0 rotate-6 rounded-3xl bg-sky-400" />
+              <div className="relative overflow-hidden rounded-3xl border-4 border-white shadow-2xl">
                 <div className="relative aspect-square w-full">
                   <Image
                     src={portraitSrc}
@@ -271,7 +271,7 @@ export function FigmaHome({ locale, dictionary, profile, cv, projects, designs, 
           </div>
         </div>
 
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-slate-500 dark:text-slate-400" aria-hidden>
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-slate-500" aria-hidden>
           <svg className="animate-home-chevron h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
           </svg>
@@ -279,7 +279,7 @@ export function FigmaHome({ locale, dictionary, profile, cv, projects, designs, 
       </section>
 
       {/* À propos */}
-      <section id="about" className="bg-white py-20 dark:bg-slate-900">
+      <section id="about" className="bg-white py-20">
         <div className="mx-auto max-w-7xl px-6">
           {sectionIntro(c.about.subtitle, c.about.title, aboutIntroText)}
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
@@ -288,13 +288,13 @@ export function FigmaHome({ locale, dictionary, profile, cv, projects, designs, 
               return (
                 <div
                   key={f.title}
-                  className="group rounded-2xl border border-slate-200 bg-slate-50 p-8 transition-all duration-300 hover:border-sky-400 hover:shadow-lg dark:border-slate-700 dark:bg-slate-800 dark:hover:border-sky-500"
+                  className="group rounded-2xl border border-slate-200 bg-white p-8 transition-all duration-300 hover:border-sky-400 hover:shadow-lg"
                 >
-                  <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-sky-100 transition-transform duration-300 group-hover:scale-110 dark:bg-sky-900">
-                    <Icon className="text-sky-600 dark:text-sky-400" />
+                  <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-sky-100 transition-transform duration-300 group-hover:scale-110">
+                    <Icon className="text-sky-600" />
                   </div>
-                  <h3 className="mb-3 text-xl font-semibold text-slate-900 dark:text-white">{f.title}</h3>
-                  <p className="text-slate-600 dark:text-slate-400">{f.description}</p>
+                  <h3 className="mb-3 text-xl font-semibold text-slate-900">{f.title}</h3>
+                  <p className="text-slate-600">{f.description}</p>
                 </div>
               );
             })}
@@ -303,27 +303,27 @@ export function FigmaHome({ locale, dictionary, profile, cv, projects, designs, 
       </section>
 
       {/* Compétences */}
-      <section id="skills" className="bg-slate-50 py-20 dark:bg-slate-800">
+      <section id="skills" className="bg-white py-20">
         <div className="mx-auto max-w-7xl px-6">
           {sectionIntro(c.skills.subtitle, c.skills.title, c.skills.description)}
           <div className="grid gap-8 md:grid-cols-2">
             {skillCategories.map((cat) => (
               <div
                 key={cat.title}
-                className="rounded-2xl border border-slate-200 bg-white p-8 shadow-lg dark:border-slate-700 dark:bg-slate-900"
+                className="rounded-2xl border border-slate-200 bg-white p-8 shadow-lg"
               >
                 <div className="mb-6 flex items-center gap-3">
                   <div className={`h-8 w-1 rounded-full bg-gradient-to-b ${cat.barGradient}`} />
-                  <h3 className="text-2xl font-semibold text-slate-900 dark:text-white">{cat.title}</h3>
+                  <h3 className="text-2xl font-semibold text-slate-900">{cat.title}</h3>
                 </div>
                 <div className="space-y-6">
                   {cat.skills.map((skill) => (
                     <div key={skill.name}>
                       <div className="mb-2 flex justify-between">
-                        <span className="font-medium text-slate-700 dark:text-slate-300">{skill.name}</span>
-                        <span className="text-sm text-slate-500 dark:text-slate-400">{skill.level}%</span>
+                        <span className="font-medium text-slate-700">{skill.name}</span>
+                        <span className="text-sm text-slate-500">{skill.level}%</span>
                       </div>
-                      <div className="h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
+                      <div className="h-2 overflow-hidden rounded-full bg-slate-200">
                         <div
                           className={`h-full rounded-full bg-gradient-to-r ${cat.barGradient}`}
                           style={{ width: `${skill.level}%` }}
@@ -339,7 +339,7 @@ export function FigmaHome({ locale, dictionary, profile, cv, projects, designs, 
       </section>
 
       {/* Projets (maquette) */}
-      <section id="projects" className="bg-white py-20 dark:bg-slate-900">
+      <section id="projects" className="bg-white py-20">
         <div className="mx-auto max-w-7xl px-6">
           {sectionIntro(c.projects.subtitle, c.projects.title, c.projects.description)}
           <div className="grid gap-8 md:grid-cols-2">
@@ -352,9 +352,9 @@ export function FigmaHome({ locale, dictionary, profile, cv, projects, designs, 
                     <Link
                       key={p.id}
                       href={`/projets/${p.slug}`}
-                      className="group relative block rounded-2xl focus-visible:outline focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
+                      className="group relative block rounded-2xl focus-visible:outline focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2"
                     >
-                      <div className="relative overflow-hidden rounded-2xl bg-slate-900 dark:bg-slate-950">
+                      <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                         <div className="relative aspect-video overflow-hidden">
                           {cover ? (
                             <Image
@@ -365,21 +365,21 @@ export function FigmaHome({ locale, dictionary, profile, cv, projects, designs, 
                               sizes="(max-width: 768px) 100vw, 50vw"
                             />
                           ) : (
-                            <div className="flex h-full min-h-[12rem] items-center justify-center bg-slate-800 text-sm text-slate-400">
+                            <div className="flex h-full min-h-[12rem] items-center justify-center bg-slate-100 text-sm text-slate-500">
                               {cardLabels.noImage}
                             </div>
                           )}
                         </div>
-                        <div className="absolute right-0 bottom-0 left-0 bg-gradient-to-t from-black/80 to-transparent p-6">
-                          <p className="mb-1 text-xs font-medium uppercase tracking-wide text-sky-300">{p.category}</p>
-                          <h3 className="mb-2 text-2xl font-bold text-white">{p.title}</h3>
-                          <p className="mb-4 line-clamp-3 text-slate-300">{p.description}</p>
+                        <div className="absolute right-0 bottom-0 left-0 bg-gradient-to-t from-white/98 via-white/90 to-transparent p-6">
+                          <p className="mb-1 text-xs font-medium uppercase tracking-wide text-sky-700">{p.category}</p>
+                          <h3 className="mb-2 text-2xl font-bold text-slate-900">{p.title}</h3>
+                          <p className="mb-4 line-clamp-3 text-slate-700">{p.description}</p>
                           {stack.length > 0 ? (
                             <div className="flex flex-wrap gap-2">
                               {stack.slice(0, 6).map((tag) => (
                                 <span
                                   key={tag}
-                                  className="rounded-full border border-white/30 bg-white/20 px-3 py-1 text-sm text-white backdrop-blur-sm"
+                                  className="rounded-full border border-sky-500/25 bg-sky-100/80 px-3 py-1 text-sm text-sky-900 backdrop-blur-sm"
                                 >
                                   {tag}
                                 </span>
@@ -393,7 +393,7 @@ export function FigmaHome({ locale, dictionary, profile, cv, projects, designs, 
                 })
               : c.projects.items.map((p) => (
                   <div key={p.title} className="group relative">
-                    <div className="relative overflow-hidden rounded-2xl bg-slate-900 dark:bg-slate-950">
+                    <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                       <div className="relative aspect-video overflow-hidden">
                         <Image
                           src={p.image}
@@ -403,7 +403,7 @@ export function FigmaHome({ locale, dictionary, profile, cv, projects, designs, 
                           sizes="(max-width: 768px) 100vw, 50vw"
                         />
                       </div>
-                      <div className="absolute inset-0 bg-sky-600 opacity-0 transition-opacity duration-300 group-hover:opacity-90 dark:bg-sky-700">
+                      <div className="absolute inset-0 bg-sky-600 opacity-0 transition-opacity duration-300 group-hover:opacity-90">
                         <div className="absolute inset-0 flex items-center justify-center gap-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                           <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white">
                             <IconExternal className="text-slate-900" />
@@ -413,14 +413,14 @@ export function FigmaHome({ locale, dictionary, profile, cv, projects, designs, 
                           </span>
                         </div>
                       </div>
-                      <div className="absolute right-0 bottom-0 left-0 bg-gradient-to-t from-black/80 to-transparent p-6">
-                        <h3 className="mb-2 text-2xl font-bold text-white">{p.title}</h3>
-                        <p className="mb-4 text-slate-300">{p.description}</p>
+                      <div className="absolute right-0 bottom-0 left-0 bg-gradient-to-t from-white/98 via-white/90 to-transparent p-6">
+                        <h3 className="mb-2 text-2xl font-bold text-slate-900">{p.title}</h3>
+                        <p className="mb-4 text-slate-700">{p.description}</p>
                         <div className="flex flex-wrap gap-2">
                           {p.tags.map((tag) => (
                             <span
                               key={tag}
-                              className="rounded-full border border-white/30 bg-white/20 px-3 py-1 text-sm text-white backdrop-blur-sm"
+                              className="rounded-full border border-sky-500/25 bg-sky-100/80 px-3 py-1 text-sm text-sky-900 backdrop-blur-sm"
                             >
                               {tag}
                             </span>
@@ -434,7 +434,7 @@ export function FigmaHome({ locale, dictionary, profile, cv, projects, designs, 
           <p className="mt-12 text-center">
             <Link
               href="/projets"
-              className="text-sm font-semibold text-sky-600 underline-offset-4 hover:underline dark:text-sky-400"
+              className="text-sm font-semibold text-sky-600 underline-offset-4 hover:underline"
             >
               {dictionary.home.sections.projects.viewAll} →
             </Link>
@@ -443,7 +443,7 @@ export function FigmaHome({ locale, dictionary, profile, cv, projects, designs, 
       </section>
 
       {/* Design */}
-      <section id="design" className="bg-slate-50 py-20 dark:bg-slate-800">
+      <section id="design" className="bg-white py-20">
         <div className="mx-auto max-w-7xl px-6">
           {sectionIntro(c.design.subtitle, c.design.title, c.design.description)}
           <div className="mb-16 grid grid-cols-2 gap-6 md:grid-cols-4">
@@ -452,10 +452,10 @@ export function FigmaHome({ locale, dictionary, profile, cv, projects, designs, 
               return (
                 <div
                   key={`${tool.name}-${index}`}
-                  className="rounded-xl border border-slate-200 bg-white p-6 text-center transition-all hover:border-sky-400 hover:shadow-lg dark:border-slate-700 dark:bg-slate-900 dark:hover:border-sky-500"
+                  className="rounded-xl border border-slate-200 bg-white p-6 text-center transition-all hover:border-sky-400 hover:shadow-lg"
                 >
-                  <Icon className="mx-auto mb-3 text-sky-600 dark:text-sky-400" />
-                  <p className="font-semibold text-slate-900 dark:text-white">{tool.name}</p>
+                  <Icon className="mx-auto mb-3 text-sky-600" />
+                  <p className="font-semibold text-slate-900">{tool.name}</p>
                 </div>
               );
             })}
@@ -471,9 +471,9 @@ export function FigmaHome({ locale, dictionary, profile, cv, projects, designs, 
                     <Link
                       key={d.id}
                       href={`/designs/${d.slug}`}
-                      className="group block overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all hover:shadow-xl dark:border-slate-700 dark:bg-slate-900"
+                      className="group block overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all hover:shadow-xl"
                     >
-                      <div className="relative aspect-video overflow-hidden bg-gradient-to-br from-sky-100 to-blue-100 dark:from-sky-900 dark:to-blue-900">
+                      <div className="relative aspect-video overflow-hidden bg-gradient-to-br from-sky-100 to-blue-100">
                         {thumb ? (
                           <Image
                             src={thumb.url}
@@ -483,18 +483,18 @@ export function FigmaHome({ locale, dictionary, profile, cv, projects, designs, 
                             sizes="(max-width: 768px) 100vw, 50vw"
                           />
                         ) : (
-                          <div className="flex h-full min-h-[12rem] items-center justify-center text-sm text-slate-500 dark:text-slate-400">
+                          <div className="flex h-full min-h-[12rem] items-center justify-center text-sm text-slate-500">
                             {cardLabels.noImage}
                           </div>
                         )}
                       </div>
                       <div className="p-6">
-                        <div className="mb-3 inline-block rounded-full bg-sky-100 px-3 py-1 text-sm text-sky-700 dark:bg-sky-900 dark:text-sky-300">
+                        <div className="mb-3 inline-block rounded-full bg-sky-100 px-3 py-1 text-sm text-sky-700">
                           {category}
                         </div>
-                        <h3 className="mb-2 text-2xl font-bold text-slate-900 dark:text-white">{d.title}</h3>
+                        <h3 className="mb-2 text-2xl font-bold text-slate-900">{d.title}</h3>
                         {d.description ? (
-                          <p className="text-slate-600 dark:text-slate-400">{d.description}</p>
+                          <p className="text-slate-600">{d.description}</p>
                         ) : null}
                       </div>
                     </Link>
@@ -503,9 +503,9 @@ export function FigmaHome({ locale, dictionary, profile, cv, projects, designs, 
               : c.design.items.map((d) => (
                   <div
                     key={d.title}
-                    className="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all hover:shadow-xl dark:border-slate-700 dark:bg-slate-900"
+                    className="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all hover:shadow-xl"
                   >
-                    <div className="relative aspect-video overflow-hidden bg-gradient-to-br from-sky-100 to-blue-100 dark:from-sky-900 dark:to-blue-900">
+                    <div className="relative aspect-video overflow-hidden bg-gradient-to-br from-sky-100 to-blue-100">
                       <Image
                         src={c.design.galleryImage}
                         alt={d.title}
@@ -515,11 +515,11 @@ export function FigmaHome({ locale, dictionary, profile, cv, projects, designs, 
                       />
                     </div>
                     <div className="p-6">
-                      <div className="mb-3 inline-block rounded-full bg-sky-100 px-3 py-1 text-sm text-sky-700 dark:bg-sky-900 dark:text-sky-300">
+                      <div className="mb-3 inline-block rounded-full bg-sky-100 px-3 py-1 text-sm text-sky-700">
                         {d.category}
                       </div>
-                      <h3 className="mb-2 text-2xl font-bold text-slate-900 dark:text-white">{d.title}</h3>
-                      <p className="text-slate-600 dark:text-slate-400">{d.description}</p>
+                      <h3 className="mb-2 text-2xl font-bold text-slate-900">{d.title}</h3>
+                      <p className="text-slate-600">{d.description}</p>
                     </div>
                   </div>
                 ))}
@@ -527,7 +527,7 @@ export function FigmaHome({ locale, dictionary, profile, cv, projects, designs, 
           <p className="mt-12 text-center">
             <Link
               href="/designs"
-              className="text-sm font-semibold text-sky-600 underline-offset-4 hover:underline dark:text-sky-400"
+              className="text-sm font-semibold text-sky-600 underline-offset-4 hover:underline"
             >
               {dictionary.home.sections.designs.viewAll} →
             </Link>
@@ -536,7 +536,7 @@ export function FigmaHome({ locale, dictionary, profile, cv, projects, designs, 
       </section>
 
       {/* Services */}
-      <section id="services" className="bg-white py-20 dark:bg-slate-900">
+      <section id="services" className="bg-white py-20">
         <div className="mx-auto max-w-7xl px-6">
           {sectionIntro(c.services.subtitle, c.services.title, c.services.description)}
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
@@ -546,13 +546,13 @@ export function FigmaHome({ locale, dictionary, profile, cv, projects, designs, 
                   return (
                     <div
                       key={s.id}
-                      className="group rounded-2xl border border-slate-200 bg-slate-50 p-8 transition-all hover:border-sky-400 hover:shadow-xl dark:border-slate-700 dark:bg-slate-800 dark:hover:border-sky-500"
+                      className="group rounded-2xl border border-slate-200 bg-white p-8 transition-all hover:border-sky-400 hover:shadow-xl"
                     >
-                      <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-sky-100 transition-transform duration-300 group-hover:scale-110 dark:bg-sky-900">
-                        <Icon className="text-sky-600 dark:text-sky-400" />
+                      <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-sky-100 transition-transform duration-300 group-hover:scale-110">
+                        <Icon className="text-sky-600" />
                       </div>
-                      <h3 className="mb-3 text-xl font-semibold text-slate-900 dark:text-white">{s.title}</h3>
-                      <p className="text-slate-600 dark:text-slate-400">{s.description}</p>
+                      <h3 className="mb-3 text-xl font-semibold text-slate-900">{s.title}</h3>
+                      <p className="text-slate-600">{s.description}</p>
                     </div>
                   );
                 })
@@ -561,17 +561,17 @@ export function FigmaHome({ locale, dictionary, profile, cv, projects, designs, 
                   return (
                     <div
                       key={s.title}
-                      className="group rounded-2xl border border-slate-200 bg-slate-50 p-8 transition-all hover:border-sky-400 hover:shadow-xl dark:border-slate-700 dark:bg-slate-800 dark:hover:border-sky-500"
+                      className="group rounded-2xl border border-slate-200 bg-white p-8 transition-all hover:border-sky-400 hover:shadow-xl"
                     >
-                      <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-sky-100 transition-transform duration-300 group-hover:scale-110 dark:bg-sky-900">
-                        <Icon className="text-sky-600 dark:text-sky-400" />
+                      <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-sky-100 transition-transform duration-300 group-hover:scale-110">
+                        <Icon className="text-sky-600" />
                       </div>
-                      <h3 className="mb-3 text-xl font-semibold text-slate-900 dark:text-white">{s.title}</h3>
-                      <p className="mb-4 text-slate-600 dark:text-slate-400">{s.description}</p>
+                      <h3 className="mb-3 text-xl font-semibold text-slate-900">{s.title}</h3>
+                      <p className="mb-4 text-slate-600">{s.description}</p>
                       <ul className="space-y-2">
                         {s.features.map((feat) => (
-                          <li key={feat} className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
-                            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-sky-600 dark:bg-sky-400" />
+                          <li key={feat} className="flex items-center gap-2 text-sm text-slate-600">
+                            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-sky-600" />
                             {feat}
                           </li>
                         ))}
@@ -583,7 +583,7 @@ export function FigmaHome({ locale, dictionary, profile, cv, projects, designs, 
           <p className="mt-12 text-center">
             <Link
               href="/services"
-              className="text-sm font-semibold text-sky-600 underline-offset-4 hover:underline dark:text-sky-400"
+              className="text-sm font-semibold text-sky-600 underline-offset-4 hover:underline"
             >
               {dictionary.home.sections.services.viewAll} →
             </Link>
@@ -592,19 +592,19 @@ export function FigmaHome({ locale, dictionary, profile, cv, projects, designs, 
       </section>
 
       {/* CV */}
-      <section id="cv" className="bg-slate-50 py-20 dark:bg-slate-800">
+      <section id="cv" className="bg-white py-20">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mb-16 text-center">
-            <span className="text-sm font-semibold tracking-wider text-sky-600 uppercase dark:text-sky-400">
+            <span className="text-sm font-semibold tracking-wider text-sky-600 uppercase">
               {c.cv.subtitle}
             </span>
-            <h2 className="mt-2 mb-4 text-4xl font-bold text-slate-900 lg:text-5xl dark:text-white">{c.cv.title}</h2>
-            <p className="mx-auto mb-8 max-w-3xl text-xl text-slate-600 dark:text-slate-300">{c.cv.description}</p>
+            <h2 className="mt-2 mb-4 text-4xl font-bold text-slate-900 lg:text-5xl">{c.cv.title}</h2>
+            <p className="mx-auto mb-8 max-w-3xl text-xl text-slate-600">{c.cv.description}</p>
             {cv ? (
               <a
                 href="/api/cv/download"
                 download={cv.fileName}
-                className="inline-flex items-center gap-2 rounded-lg bg-sky-600 px-8 py-4 text-white shadow-lg transition hover:bg-sky-700 dark:bg-sky-500 dark:hover:bg-sky-600"
+                className="inline-flex items-center gap-2 rounded-lg bg-sky-600 px-8 py-4 text-white shadow-lg transition hover:bg-sky-700"
               >
                 <IconDownload className="h-5 w-5 shrink-0" />
                 {c.cv.downloadBtn}
@@ -612,7 +612,7 @@ export function FigmaHome({ locale, dictionary, profile, cv, projects, designs, 
             ) : (
               <Link
                 href="/cv"
-                className="inline-flex items-center gap-2 rounded-lg bg-sky-600 px-8 py-4 text-white shadow-lg transition hover:bg-sky-700 dark:bg-sky-500 dark:hover:bg-sky-600"
+                className="inline-flex items-center gap-2 rounded-lg bg-sky-600 px-8 py-4 text-white shadow-lg transition hover:bg-sky-700"
               >
                 <IconDownload className="h-5 w-5 shrink-0" />
                 {c.cv.downloadBtn}
@@ -623,57 +623,57 @@ export function FigmaHome({ locale, dictionary, profile, cv, projects, designs, 
           <div className="mb-12 grid gap-8 lg:grid-cols-2">
             <div>
               <div className="mb-8 flex items-center gap-3">
-                <IconBriefcase className="h-6 w-6 shrink-0 text-sky-600 dark:text-sky-400" />
-                <h3 className="text-2xl font-bold text-slate-900 dark:text-white">{c.cv.experience.title}</h3>
+                <IconBriefcase className="h-6 w-6 shrink-0 text-sky-600" />
+                <h3 className="text-2xl font-bold text-slate-900">{c.cv.experience.title}</h3>
               </div>
               <div className="space-y-6">
                 {c.cv.experience.items.map((item) => (
                   <div
                     key={item.period + item.position}
-                    className="rounded-xl border-l-4 border-sky-600 bg-white p-6 shadow-md dark:border-sky-400 dark:bg-slate-900"
+                    className="rounded-xl border-l-4 border-sky-600 bg-white p-6 shadow-md"
                   >
-                    <div className="mb-2 text-sm font-semibold text-sky-600 dark:text-sky-400">{item.period}</div>
-                    <h4 className="mb-1 text-xl font-bold text-slate-900 dark:text-white">{item.position}</h4>
-                    <div className="mb-3 font-medium text-slate-600 dark:text-slate-400">{item.company}</div>
-                    <p className="text-slate-600 dark:text-slate-400">{item.description}</p>
+                    <div className="mb-2 text-sm font-semibold text-sky-600">{item.period}</div>
+                    <h4 className="mb-1 text-xl font-bold text-slate-900">{item.position}</h4>
+                    <div className="mb-3 font-medium text-slate-600">{item.company}</div>
+                    <p className="text-slate-600">{item.description}</p>
                   </div>
                 ))}
               </div>
             </div>
             <div>
               <div className="mb-8 flex items-center gap-3">
-                <IconGraduation className="h-6 w-6 shrink-0 text-sky-600 dark:text-sky-400" />
-                <h3 className="text-2xl font-bold text-slate-900 dark:text-white">{c.cv.education.title}</h3>
+                <IconGraduation className="h-6 w-6 shrink-0 text-sky-600" />
+                <h3 className="text-2xl font-bold text-slate-900">{c.cv.education.title}</h3>
               </div>
               <div className="space-y-6">
                 {c.cv.education.items.map((item) => (
                   <div
                     key={item.period + item.degree}
-                    className="rounded-xl border-l-4 border-sky-600 bg-white p-6 shadow-md dark:border-sky-400 dark:bg-slate-900"
+                    className="rounded-xl border-l-4 border-sky-600 bg-white p-6 shadow-md"
                   >
-                    <div className="mb-2 text-sm font-semibold text-sky-600 dark:text-sky-400">{item.period}</div>
-                    <h4 className="mb-1 text-xl font-bold text-slate-900 dark:text-white">{item.degree}</h4>
-                    <div className="mb-3 font-medium text-slate-600 dark:text-slate-400">{item.school}</div>
-                    <p className="text-slate-600 dark:text-slate-400">{item.description}</p>
+                    <div className="mb-2 text-sm font-semibold text-sky-600">{item.period}</div>
+                    <h4 className="mb-1 text-xl font-bold text-slate-900">{item.degree}</h4>
+                    <div className="mb-3 font-medium text-slate-600">{item.school}</div>
+                    <p className="text-slate-600">{item.description}</p>
                   </div>
                 ))}
               </div>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-lg dark:border-slate-700 dark:bg-slate-900">
+          <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-lg">
             <div className="mb-6 flex items-center gap-3">
-              <IconAward className="h-6 w-6 shrink-0 text-sky-600 dark:text-sky-400" />
-              <h3 className="text-2xl font-bold text-slate-900 dark:text-white">{c.cv.certifications.title}</h3>
+              <IconAward className="h-6 w-6 shrink-0 text-sky-600" />
+              <h3 className="text-2xl font-bold text-slate-900">{c.cv.certifications.title}</h3>
             </div>
             <div className="grid gap-4 md:grid-cols-2">
               {c.cv.certifications.items.map((cert) => (
                 <div
                   key={cert}
-                  className="flex items-center gap-3 rounded-lg bg-slate-50 p-4 dark:bg-slate-800"
+                  className="flex items-center gap-3 rounded-lg bg-slate-50 p-4"
                 >
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-sky-600 dark:bg-sky-400" />
-                  <span className="font-medium text-slate-700 dark:text-slate-300">{cert}</span>
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-sky-600" />
+                  <span className="font-medium text-slate-700">{cert}</span>
                 </div>
               ))}
             </div>
@@ -682,65 +682,64 @@ export function FigmaHome({ locale, dictionary, profile, cv, projects, designs, 
       </section>
 
       {/* Contact */}
-      <section id="contact" className="bg-slate-900 py-20 dark:bg-slate-950">
+      <section id="contact" className="bg-white py-20">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mb-16 text-center">
-            <span className="text-sm font-semibold tracking-wider text-sky-400 uppercase">{c.contact.subtitle}</span>
-            <h2 className="mt-2 mb-4 text-4xl font-bold text-white lg:text-5xl">{c.contact.title}</h2>
-            <p className="mx-auto max-w-3xl text-xl text-slate-300">{c.contact.description}</p>
+            <span className="text-sm font-semibold tracking-wider text-sky-600 uppercase">{c.contact.subtitle}</span>
+            <h2 className="mt-2 mb-4 text-4xl font-bold text-slate-900 lg:text-5xl">{c.contact.title}</h2>
+            <p className="mx-auto max-w-3xl text-xl text-slate-600">{c.contact.description}</p>
           </div>
 
           <div className="grid gap-12 lg:grid-cols-2">
             <div className="space-y-8">
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur-sm">
-                <h3 className="mb-6 text-2xl font-bold text-white">{c.contact.contactInfo.title}</h3>
+              <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+                <h3 className="mb-6 text-2xl font-bold text-slate-900">{c.contact.contactInfo.title}</h3>
                 <div className="space-y-6">
                   <div className="flex gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-sky-600 dark:bg-sky-500">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-sky-600">
                       <IconMail className="text-white" />
                     </div>
                     <div>
-                      <p className="mb-1 text-sm text-slate-400">{c.contact.contactInfo.email}</p>
+                      <p className="mb-1 text-sm text-slate-500">{c.contact.contactInfo.email}</p>
                       <a
                         href={`mailto:${contactEmail}`}
-                        className="text-white transition-colors hover:text-sky-400"
+                        className="text-slate-900 transition-colors hover:text-sky-700"
                       >
                         {contactEmail}
                       </a>
                     </div>
                   </div>
                   <div className="flex gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-sky-600 dark:bg-sky-500">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-sky-600">
                       <IconPhone className="text-white" />
                     </div>
                     <div>
-                      <p className="mb-1 text-sm text-slate-400">{c.contact.contactInfo.phone}</p>
-                      <a href={`tel:${c.contact.phoneValue.replace(/\s/g, "")}`} className="text-white transition-colors hover:text-sky-400">
+                      <p className="mb-1 text-sm text-slate-500">{c.contact.contactInfo.phone}</p>
+                      <a href={`tel:${c.contact.phoneValue.replace(/\s/g, "")}`} className="text-slate-900 transition-colors hover:text-sky-700">
                         {c.contact.phoneValue}
                       </a>
                     </div>
                   </div>
                   <div className="flex gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-sky-600 dark:bg-sky-500">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-sky-600">
                       <IconMapPin className="text-white" />
                     </div>
                     <div>
-                      <p className="mb-1 text-sm text-slate-400">{c.contact.contactInfo.location}</p>
-                      <p className="text-white">{c.contact.contactInfo.locationValue}</p>
+                      <p className="mb-1 text-sm text-slate-500">{c.contact.contactInfo.location}</p>
+                      <p className="text-slate-900">{c.contact.contactInfo.locationValue}</p>
                     </div>
                   </div>
                 </div>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur-sm">
-                <h3 className="mb-4 text-xl font-bold text-white">{c.contact.availability.title}</h3>
-                <p className="text-slate-300">{c.contact.availability.text}</p>
+              <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+                <h3 className="mb-4 text-xl font-bold text-slate-900">{c.contact.availability.title}</h3>
+                <p className="text-slate-600">{c.contact.availability.text}</p>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur-sm">
+            <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
               <ContactForm
                 messages={contactMessages}
-                variant="figmaDark"
                 placeholders={{
                   name: c.contact.form.namePlaceholder,
                   email: c.contact.form.emailPlaceholder,
@@ -752,7 +751,7 @@ export function FigmaHome({ locale, dictionary, profile, cv, projects, designs, 
           </div>
 
           <p className="mt-10 text-center">
-            <Link href="/contact" className="text-sm font-semibold text-sky-400 underline-offset-4 hover:underline">
+            <Link href="/contact" className="text-sm font-semibold text-sky-700 underline-offset-4 hover:underline">
               {dictionary.home.sections.contact.fullPage} →
             </Link>
           </p>

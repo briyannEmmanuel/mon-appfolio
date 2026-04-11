@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const field =
-  "mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50";
+  "mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-zinc-900";
 
 export default async function AdminEditProjectPage({ params }: Props) {
   const { id } = await params;
@@ -28,7 +28,7 @@ export default async function AdminEditProjectPage({ params }: Props) {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">Modifier le projet</h1>
+      <h1 className="text-2xl font-bold text-zinc-900">Modifier le projet</h1>
       <form action={updateProject} className="mt-8 max-w-2xl space-y-4">
         <input type="hidden" name="id" value={project.id} />
         <div>
@@ -116,19 +116,19 @@ export default async function AdminEditProjectPage({ params }: Props) {
           <input id="order" name="order" type="number" defaultValue={project.order} className={field} />
         </div>
         <div className="flex flex-wrap gap-3">
-          <button type="submit" className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white dark:bg-zinc-100 dark:text-zinc-900">
+          <button type="submit" className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white">
             Enregistrer
           </button>
         </div>
       </form>
-      <form action={deleteProject} className="mt-8 border-t border-zinc-200 pt-8 dark:border-zinc-800">
+      <form action={deleteProject} className="mt-8 border-t border-zinc-200 pt-8">
         <input type="hidden" name="id" value={project.id} />
-        <button type="submit" className="text-sm font-medium text-red-600 dark:text-red-400">
+        <button type="submit" className="text-sm font-medium text-red-600">
           Supprimer ce projet
         </button>
       </form>
       <p className="mt-6">
-        <Link href="/admin/projets" className="text-sm text-zinc-600 underline dark:text-zinc-400">
+        <Link href="/admin/projets" className="text-sm text-zinc-600 underline">
           ← Liste des projets
         </Link>
       </p>

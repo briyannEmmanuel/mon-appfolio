@@ -13,7 +13,7 @@ export function HomeSectionFrame({ index, children, className = "" }: Props) {
       <div className="flex flex-col gap-10 lg:flex-row lg:gap-16">
         <div className="flex items-start gap-5 lg:w-28 lg:flex-shrink-0 lg:flex-col lg:items-end">
           <span
-            className="text-5xl font-black tabular-nums leading-none tracking-tighter text-slate-200 dark:text-slate-800 lg:text-7xl lg:sticky lg:top-32"
+            className="text-5xl font-black tabular-nums leading-none tracking-tighter text-slate-200 lg:text-7xl lg:sticky lg:top-32"
             aria-hidden
           >
             {index}

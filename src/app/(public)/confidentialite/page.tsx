@@ -35,7 +35,7 @@ export default async function PrivacyPage() {
       {body ? (
         <StaticPageBody text={body} />
       ) : (
-        <p className="text-slate-600 dark:text-slate-400">
+        <p className="text-slate-600">
           {locale === "en" ? "No content yet." : "Aucun contenu pour le moment."}
         </p>
       )}

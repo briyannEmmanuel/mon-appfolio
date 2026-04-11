@@ -33,16 +33,16 @@ export default async function DesignDetailPage({ params }: Props) {
   return (
     <article className="mx-auto w-full max-w-4xl px-6 py-16 md:py-20">
       <header className="mb-10">
-        <p className="text-sm font-semibold tracking-wider text-sky-600 uppercase dark:text-sky-400">
+        <p className="text-sm font-semibold tracking-wider text-sky-600 uppercase">
           {t.nav.designs}
         </p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 md:text-4xl lg:text-5xl dark:text-white">
+        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 md:text-4xl lg:text-5xl">
           {design.title}
         </h1>
       </header>
 
       {design.description ? (
-        <p className="leading-relaxed text-slate-600 dark:text-slate-400">{design.description}</p>
+        <p className="leading-relaxed text-slate-600">{design.description}</p>
       ) : null}
 
       {tags.length > 0 ? (
@@ -50,7 +50,7 @@ export default async function DesignDetailPage({ params }: Props) {
           {tags.map((tag) => (
             <li
               key={tag}
-              className="rounded-md border border-sky-500/25 bg-sky-500/10 px-2.5 py-1 text-sm text-sky-900 dark:text-sky-300"
+              className="rounded-md border border-sky-500/25 bg-sky-500/10 px-2.5 py-1 text-sm text-sky-900"
             >
               {tag}
             </li>
@@ -66,7 +66,7 @@ export default async function DesignDetailPage({ params }: Props) {
           <ul className="grid gap-8 sm:grid-cols-2">
             {design.images.map((img) => (
               <li key={img.id} className="space-y-2">
-                <div className="relative aspect-square overflow-hidden rounded-xl border border-slate-200/80 bg-slate-100 dark:border-slate-800 dark:bg-slate-900">
+                <div className="relative aspect-square overflow-hidden rounded-xl border border-slate-200/80 bg-slate-100">
                   <PortfolioImage
                     src={img.url}
                     alt={img.alt?.trim() || `${design.title}`}
@@ -75,20 +75,20 @@ export default async function DesignDetailPage({ params }: Props) {
                   />
                 </div>
                 {img.caption ? (
-                  <p className="text-sm text-slate-500 dark:text-slate-400">{img.caption}</p>
+                  <p className="text-sm text-slate-500">{img.caption}</p>
                 ) : null}
               </li>
             ))}
           </ul>
         </section>
       ) : (
-        <p className="mt-12 text-slate-600 dark:text-slate-400">{t.designDetail.noImages}</p>
+        <p className="mt-12 text-slate-600">{t.designDetail.noImages}</p>
       )}
 
       <p className="mt-14">
         <Link
           href="/designs"
-          className="text-sm font-semibold text-sky-700 underline underline-offset-4 dark:text-sky-400"
+          className="text-sm font-semibold text-sky-700 underline underline-offset-4"
         >
           ← {t.designDetail.back}
         </Link>

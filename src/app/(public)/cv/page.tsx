@@ -21,7 +21,7 @@ export default async function CvPage() {
     return (
       <PublicPageShell eyebrow={t.nav.cv} title={t.cvPage.title} maxWidthClass="max-w-3xl">
         <div
-          className="rounded-2xl border border-amber-200/80 bg-amber-50 p-8 text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-100"
+          className="internal-panel rounded-2xl border-amber-200/80 bg-amber-50 p-8 text-amber-950"
           role="alert"
         >
           <p className="font-semibold">{t.cvPage.unavailableTitle}</p>
@@ -44,11 +44,11 @@ export default async function CvPage() {
   return (
     <PublicPageShell eyebrow={t.nav.cv} title={t.cvPage.title} maxWidthClass="max-w-5xl">
       {cv.version ? (
-        <p className="-mt-4 mb-8 text-sm text-slate-500 dark:text-slate-400">
+        <p className="internal-panel -mt-4 mb-8 inline-flex px-4 py-2 text-sm text-slate-500">
           {t.cvPage.updated} : {cv.version}
         </p>
       ) : null}
-      <CvSection fileUrl={cv.fileUrl} fileName={cv.fileName} labels={labels} />
+      <CvSection fileName={cv.fileName} labels={labels} />
     </PublicPageShell>
   );
 }

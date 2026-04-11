@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { Providers } from "@/components/providers/Providers";
 import { siteConfig } from "@/config/site";
 import { getLocale } from "@/lib/i18n/server";
 
@@ -35,9 +34,9 @@ export default async function RootLayout({
   const lang = locale === "en" ? "en" : "fr";
 
   return (
-    <html lang={lang} suppressHydrationWarning>
+    <html lang={lang}>
       <body className={`${inter.className} antialiased`}>
-        <Providers>{children}</Providers>
+        {children}
       </body>
     </html>
   );

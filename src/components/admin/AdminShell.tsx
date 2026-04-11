@@ -60,7 +60,7 @@ export function AdminShell({ children }: Props) {
   const mainMarginLg = desktopCollapsed ? "lg:ml-[4.5rem]" : "lg:ml-64";
 
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950">
+    <div className="min-h-screen bg-zinc-50">
       <AdminHeader
         title={title}
         menuOpen={sidebarOpen}
@@ -81,7 +81,7 @@ export function AdminShell({ children }: Props) {
       <aside
         id="admin-sidebar"
         className={
-          "fixed top-0 bottom-0 left-0 z-[92] flex w-[min(18rem,88vw)] flex-col overflow-hidden border-r border-zinc-200/90 bg-white shadow-xl transition-transform duration-200 ease-out dark:border-zinc-800 dark:bg-zinc-900 lg:shadow-none lg:transition-[width] lg:duration-300 lg:ease-out " +
+          "fixed top-0 bottom-0 left-0 z-[92] flex w-[min(18rem,88vw)] flex-col overflow-hidden border-r border-zinc-200/90 bg-white shadow-xl transition-transform duration-200 ease-out lg:shadow-none lg:transition-[width] lg:duration-300 lg:ease-out " +
           sidebarWidthLg +
           " " +
           (sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0")

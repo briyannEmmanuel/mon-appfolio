@@ -12,8 +12,8 @@ export default async function AdminProfilePage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">Profil</h1>
-      <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+      <h1 className="text-2xl font-bold text-zinc-900">Profil</h1>
+      <p className="mt-2 text-sm text-zinc-600">
         Ces informations alimentent l’accueil, le pied de page et la page contact.
       </p>
       <AdminProfileForm

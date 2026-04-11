@@ -37,8 +37,8 @@ function FilterLink({
       href={href}
       className={
         isActive
-          ? "rounded-full bg-sky-600 px-4 py-2 text-sm font-medium text-white shadow-sm dark:bg-sky-500 dark:text-slate-950"
-          : "rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-sky-500/40 hover:text-sky-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-sky-500/40 dark:hover:text-sky-400"
+          ? "rounded-full bg-sky-600 px-4 py-2 text-sm font-medium text-white shadow-sm"
+          : "rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-sky-500/40 hover:text-sky-700"
       }
       aria-current={isActive ? "true" : undefined}
     >

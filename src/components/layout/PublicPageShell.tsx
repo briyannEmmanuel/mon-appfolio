@@ -21,16 +21,20 @@ export function PublicPageShell({
   className = "",
 }: Props) {
   return (
-    <div className={`mx-auto w-full ${maxWidthClass} px-6 py-16 md:py-20 ${className}`}>
-      <header className="mb-12">
+    <div className={`relative mx-auto w-full ${maxWidthClass} px-6 py-16 md:py-20 ${className}`}>
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-8 right-8 h-28 w-28 rounded-full bg-sky-200/30 blur-3xl"
+      />
+      <header className="mb-12 border-b border-slate-200/70 pb-8">
         {eyebrow ? (
-          <p className="text-sm font-semibold tracking-wider text-sky-600 uppercase dark:text-sky-400">{eyebrow}</p>
+          <p className="text-sm font-semibold tracking-wider text-sky-600 uppercase">{eyebrow}</p>
         ) : null}
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 md:text-4xl lg:text-5xl dark:text-white">
+        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 md:text-4xl lg:text-5xl">
           {title}
         </h1>
         {intro ? (
-          <p className="mt-4 max-w-3xl text-lg leading-relaxed text-slate-600 dark:text-slate-400">{intro}</p>
+          <p className="mt-4 max-w-3xl text-lg leading-relaxed text-slate-600">{intro}</p>
         ) : null}
       </header>
       {children}

@@ -15,11 +15,11 @@ export function AdminSidebar({ onNavigate, desktopCollapsed }: Props) {
   const pathname = usePathname();
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-white dark:bg-zinc-900">
-      <div className="flex items-center justify-between border-b border-zinc-200 px-4 py-4 dark:border-zinc-800 lg:px-3 lg:pt-5 lg:pb-3">
+    <div className="flex h-full min-h-0 flex-col bg-white">
+      <div className="flex items-center justify-between border-b border-zinc-200 px-4 py-4 lg:px-3 lg:pt-5 lg:pb-3">
         <Link
           href="/admin"
-          className={`flex min-w-0 items-center gap-2 font-bold tracking-tight text-zinc-900 dark:text-zinc-50 ${
+          className={`flex min-w-0 items-center gap-2 font-bold tracking-tight text-zinc-900 ${
             desktopCollapsed ? "lg:w-full lg:justify-center" : ""
           }`}
           onClick={onNavigate}
@@ -37,7 +37,7 @@ export function AdminSidebar({ onNavigate, desktopCollapsed }: Props) {
         <button
           type="button"
           onClick={onNavigate}
-          className="rounded-lg p-2 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 lg:hidden dark:text-zinc-400 dark:hover:bg-zinc-800/70 dark:hover:text-zinc-100"
+          className="rounded-lg p-2 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 lg:hidden"
           aria-label="Fermer le menu"
         >
           <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
@@ -48,7 +48,7 @@ export function AdminSidebar({ onNavigate, desktopCollapsed }: Props) {
 
       <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 py-3 lg:px-2" aria-label="Navigation administration">
         <p
-          className={`mb-2 px-2 text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 ${
+          className={`mb-2 px-2 text-xs font-semibold uppercase tracking-wider text-zinc-500 ${
             desktopCollapsed ? "lg:hidden" : ""
           }`}
         >
@@ -68,10 +68,10 @@ export function AdminSidebar({ onNavigate, desktopCollapsed }: Props) {
                   title={item.label}
                   className={
                     active
-                      ? `flex items-center gap-3 rounded-lg bg-emerald-600 px-3 py-2.5 text-sm font-medium text-white shadow-sm dark:bg-emerald-500 ${
+                      ? `flex items-center gap-3 rounded-lg bg-emerald-600 px-3 py-2.5 text-sm font-medium text-white shadow-sm ${
                           desktopCollapsed ? "lg:justify-center lg:px-2" : ""
                         }`
-                      : `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-700 transition hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800/70 ${
+                      : `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-700 transition hover:bg-zinc-100 ${
                           desktopCollapsed ? "lg:justify-center lg:px-2" : ""
                         }`
                   }
@@ -86,13 +86,13 @@ export function AdminSidebar({ onNavigate, desktopCollapsed }: Props) {
         </ul>
       </nav>
 
-      <div className="border-t border-zinc-200 p-3 dark:border-zinc-800">
+      <div className="border-t border-zinc-200 p-3">
         <LogoutButton collapseToIconOnDesktop={desktopCollapsed} />
         <Link
           href="/"
           onClick={onNavigate}
           title="Site public"
-          className={`mt-3 flex items-center justify-center gap-2 rounded-lg py-2 text-center text-sm font-medium text-zinc-700 transition hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800/70 dark:hover:text-zinc-100 ${
+          className={`mt-3 flex items-center justify-center gap-2 rounded-lg py-2 text-center text-sm font-medium text-zinc-700 transition hover:bg-zinc-100 hover:text-zinc-900 ${
             desktopCollapsed ? "lg:px-0" : ""
           }`}
         >

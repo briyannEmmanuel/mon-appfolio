@@ -7,18 +7,18 @@ export const metadata: Metadata = {
 };
 
 const field =
-  "mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50";
+  "mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-zinc-900";
 
 export default async function AdminServicesPage() {
   const services = await listServicesAdmin();
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">Services</h1>
-      <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">Offres affichées sur la page Services du site public.</p>
+      <h1 className="text-2xl font-bold text-zinc-900">Services</h1>
+      <p className="mt-2 text-sm text-zinc-600">Offres affichées sur la page Services du site public.</p>
 
-      <form action={createService} className="mt-8 max-w-2xl space-y-4 rounded-xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
-        <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">Ajouter un service</h2>
+      <form action={createService} className="mt-8 max-w-2xl space-y-4 rounded-xl border border-zinc-200 bg-white p-6">
+        <h2 className="text-sm font-semibold text-zinc-900">Ajouter un service</h2>
         <div>
           <label htmlFor="title" className="block text-sm font-medium">
             Titre *
@@ -31,12 +31,12 @@ export default async function AdminServicesPage() {
           </label>
           <textarea id="description" name="description" required rows={4} className={field} />
         </div>
-        <button type="submit" className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white dark:bg-zinc-100 dark:text-zinc-900">
+        <button type="submit" className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white">
           Ajouter
         </button>
       </form>
 
-      <ul className="mt-10 divide-y divide-zinc-200 rounded-xl border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900">
+      <ul className="mt-10 divide-y divide-zinc-200 rounded-xl border border-zinc-200 bg-white">
         {services.length === 0 ? (
           <li className="p-6 text-sm text-zinc-500">Aucun service.</li>
         ) : (
@@ -46,23 +46,23 @@ export default async function AdminServicesPage() {
                 <input type="hidden" name="id" value={s.id} />
                 <div className="grid gap-3 md:grid-cols-[1fr_110px]">
                   <div>
-                    <label className="block text-xs font-medium text-zinc-600 dark:text-zinc-400">Titre</label>
+                    <label className="block text-xs font-medium text-zinc-600">Titre</label>
                     <input name="title" defaultValue={s.title} required className={field} />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-zinc-600 dark:text-zinc-400">Ordre</label>
+                    <label className="block text-xs font-medium text-zinc-600">Ordre</label>
                     <input name="order" type="number" defaultValue={s.order} className={field} />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-zinc-600 dark:text-zinc-400">Description</label>
+                  <label className="block text-xs font-medium text-zinc-600">Description</label>
                   <textarea name="description" defaultValue={s.description} required rows={3} className={field} />
                 </div>
                 <div className="flex items-center gap-4">
-                  <button type="submit" className="text-sm font-medium text-zinc-700 underline dark:text-zinc-300">
+                  <button type="submit" className="text-sm font-medium text-zinc-700 underline">
                     Enregistrer
                   </button>
-                  <button formAction={deleteService} type="submit" className="text-sm text-red-600 dark:text-red-400">
+                  <button formAction={deleteService} type="submit" className="text-sm text-red-600">
                     Supprimer
                   </button>
                 </div>

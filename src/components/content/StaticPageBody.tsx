@@ -7,9 +7,9 @@ export function StaticPageBody({ text }: Props) {
     return null;
   }
   return (
-    <div className="space-y-4">
+    <div className="internal-panel space-y-5 p-6 md:p-8">
       {paragraphs.map((p, i) => (
-        <p key={i} className="leading-relaxed text-slate-600 dark:text-slate-400">
+        <p key={i} className="leading-relaxed text-slate-700">
           {p}
         </p>
       ))}

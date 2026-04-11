@@ -16,7 +16,7 @@ export default async function PublicLayout({
   const navItems = [...buildPublicNav(t)];
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 dark:bg-slate-950">
+    <div className="flex min-h-screen flex-col bg-white">
       <a href="#contenu-principal" className="skip-link">
         {t.common.skipToContent}
       </a>

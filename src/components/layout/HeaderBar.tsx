@@ -38,12 +38,12 @@ export function HeaderBar({ profile, locale, common, navItems }: Props) {
     <header
       className={`fixed top-0 right-0 left-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "border-b border-slate-200/80 bg-white/80 shadow-lg backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-900/80"
+          ? "border-b border-slate-200/80 bg-white/80 shadow-lg backdrop-blur-md"
           : "border-b border-transparent bg-transparent"
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-6 py-4 md:gap-4">
-        <Link href="/" className="shrink-0 text-2xl font-bold tracking-tight text-sky-600 dark:text-sky-400">
+        <Link href="/" className="shrink-0 text-2xl font-bold tracking-tight text-sky-600">
           {initials}
         </Link>
         <nav className="hidden flex-wrap items-center gap-8 lg:flex" aria-label="Navigation principale">
@@ -51,7 +51,7 @@ export function HeaderBar({ profile, locale, common, navItems }: Props) {
             <Link
               key={item.href}
               href={item.href}
-              className="font-medium text-slate-700 transition-colors hover:text-sky-600 dark:text-slate-300 dark:hover:text-sky-400"
+              className="font-medium text-slate-700 transition-colors hover:text-sky-600"
             >
               {item.label}
             </Link>

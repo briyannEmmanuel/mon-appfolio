@@ -8,15 +8,15 @@ export const metadata: Metadata = {
 export default function AdminDashboardPage() {
   return (
     <div>
-      <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">Tableau de bord</h1>
-      <p className="mt-2 text-zinc-600 dark:text-zinc-400">
+      <h1 className="text-2xl font-bold text-zinc-900">Tableau de bord</h1>
+      <p className="mt-2 text-zinc-600">
         Gérez le profil, les projets, les designs, les médias (upload 20 Mo max), le CV PDF et les messages reçus.
       </p>
       <ul className="mt-8 grid gap-3 sm:grid-cols-2">
         <li>
           <Link
             href="/admin/profil"
-            className="block rounded-xl border border-zinc-200 bg-white p-4 text-sm font-medium hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
+            className="block rounded-xl border border-zinc-200 bg-white p-4 text-sm font-medium hover:border-zinc-300"
           >
             Profil & liens
           </Link>
@@ -24,7 +24,7 @@ export default function AdminDashboardPage() {
         <li>
           <Link
             href="/admin/projets"
-            className="block rounded-xl border border-zinc-200 bg-white p-4 text-sm font-medium hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
+            className="block rounded-xl border border-zinc-200 bg-white p-4 text-sm font-medium hover:border-zinc-300"
           >
             Projets
           </Link>
@@ -32,7 +32,7 @@ export default function AdminDashboardPage() {
         <li>
           <Link
             href="/admin/designs"
-            className="block rounded-xl border border-zinc-200 bg-white p-4 text-sm font-medium hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
+            className="block rounded-xl border border-zinc-200 bg-white p-4 text-sm font-medium hover:border-zinc-300"
           >
             Designs
           </Link>
@@ -40,7 +40,7 @@ export default function AdminDashboardPage() {
         <li>
           <Link
             href="/admin/medias"
-            className="block rounded-xl border border-zinc-200 bg-white p-4 text-sm font-medium hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
+            className="block rounded-xl border border-zinc-200 bg-white p-4 text-sm font-medium hover:border-zinc-300"
           >
             Upload médias
           </Link>
@@ -48,7 +48,7 @@ export default function AdminDashboardPage() {
         <li>
           <Link
             href="/admin/cv"
-            className="block rounded-xl border border-zinc-200 bg-white p-4 text-sm font-medium hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
+            className="block rounded-xl border border-zinc-200 bg-white p-4 text-sm font-medium hover:border-zinc-300"
           >
             CV PDF
           </Link>
@@ -56,7 +56,7 @@ export default function AdminDashboardPage() {
         <li>
           <Link
             href="/admin/messages"
-            className="block rounded-xl border border-zinc-200 bg-white p-4 text-sm font-medium hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
+            className="block rounded-xl border border-zinc-200 bg-white p-4 text-sm font-medium hover:border-zinc-300"
           >
             Messages contact
           </Link>

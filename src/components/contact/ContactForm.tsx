@@ -7,12 +7,10 @@ import type { ContactFormInput } from "@/lib/validations/contact";
 type Props = {
   className?: string;
   messages: Dictionary["contact"];
-  /** Variante visuelle (maquette Figma : fond sombre). */
-  variant?: "default" | "figmaDark";
   placeholders?: Partial<Record<"name" | "email" | "subject" | "message", string>>;
 };
 
-export function ContactForm({ className, messages, variant = "default", placeholders }: Props) {
+export function ContactForm({ className, messages, placeholders }: Props) {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -49,12 +47,9 @@ export function ContactForm({ className, messages, variant = "default", placehol
   }
 
   const fieldClass =
-    variant === "figmaDark"
-      ? "mt-1 w-full rounded-lg border border-white/20 bg-white/10 px-4 py-3 text-white shadow-none transition placeholder:text-slate-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/40"
-      : "mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 shadow-sm transition focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-50";
+    "mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 shadow-sm transition focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/25";
 
-  const labelClass =
-    variant === "figmaDark" ? "block text-sm font-medium text-white" : "block text-sm font-medium text-slate-700 dark:text-slate-300";
+  const labelClass = "block text-sm font-medium text-slate-700";
 
   return (
     <form onSubmit={handleSubmit} className={className}>
@@ -128,29 +123,19 @@ export function ContactForm({ className, messages, variant = "default", placehol
         </div>
       </div>
       {errorMessage ? (
-        <p
-          className={`mt-4 text-sm ${variant === "figmaDark" ? "text-red-400" : "text-red-600 dark:text-red-400"}`}
-          role="alert"
-        >
+        <p className="mt-4 text-sm text-red-600" role="alert">
           {errorMessage}
         </p>
       ) : null}
       {status === "success" ? (
-        <p
-          className={`mt-4 text-sm ${variant === "figmaDark" ? "text-sky-300" : "text-sky-600 dark:text-sky-400"}`}
-          role="status"
-        >
+        <p className="mt-4 text-sm text-sky-600" role="status">
           {messages.success}
         </p>
       ) : null}
       <button
         type="submit"
         disabled={status === "loading"}
-        className={
-          variant === "figmaDark"
-            ? "mt-6 flex w-full items-center justify-center gap-2 rounded-lg bg-sky-600 py-4 text-sm font-semibold text-white shadow-lg transition hover:scale-[1.02] hover:bg-sky-700 disabled:opacity-60 dark:bg-sky-500 dark:hover:bg-sky-600"
-            : "mt-6 w-full rounded-lg bg-sky-600 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-sky-700 disabled:opacity-60 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
-        }
+        className="mt-6 w-full rounded-lg bg-sky-600 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-sky-700 disabled:opacity-60"
       >
         {status === "loading" ? messages.sending : messages.send}
       </button>

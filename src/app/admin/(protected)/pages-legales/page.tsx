@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 };
 
 const field =
-  "mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 font-mono text-sm text-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50";
+  "mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 font-mono text-sm text-zinc-900";
 
 const LABELS: Record<string, string> = {
   "mentions-legales": "Mentions légales",
@@ -22,8 +22,8 @@ export default async function AdminLegalPagesPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">Pages légales</h1>
-      <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+      <h1 className="text-2xl font-bold text-zinc-900">Pages légales</h1>
+      <p className="mt-2 text-sm text-zinc-600">
         Texte affiché sur le site public. Séparez les paragraphes par une ligne vide. Versions français et anglais.
       </p>
 
@@ -31,9 +31,9 @@ export default async function AdminLegalPagesPage() {
         {slugs.map((slug) => {
           const row = bySlug[slug];
           return (
-            <form key={slug} action={updateStaticPage} className="max-w-4xl space-y-4 rounded-xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
+            <form key={slug} action={updateStaticPage} className="max-w-4xl space-y-4 rounded-xl border border-zinc-200 bg-white p-6">
               <input type="hidden" name="slug" value={slug} />
-              <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">{LABELS[slug] ?? slug}</h2>
+              <h2 className="text-lg font-semibold text-zinc-900">{LABELS[slug] ?? slug}</h2>
               <div>
                 <label htmlFor={`${slug}-fr`} className="block text-sm font-medium">
                   Contenu (français)
@@ -60,7 +60,7 @@ export default async function AdminLegalPagesPage() {
                   placeholder={"Paragraph 1\n\nParagraph 2"}
                 />
               </div>
-              <button type="submit" className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white dark:bg-zinc-100 dark:text-zinc-900">
+              <button type="submit" className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white">
                 Enregistrer « {LABELS[slug] ?? slug} »
               </button>
             </form>

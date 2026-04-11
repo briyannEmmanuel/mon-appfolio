@@ -3,13 +3,19 @@ import path from "node:path";
 import { NextResponse } from "next/server";
 import { getActiveCv } from "@/lib/db/queries/cv";
 
-export async function GET() {
+export async function GET(request: Request) {
   const cv = await getActiveCv();
   if (!cv) {
     return NextResponse.json({ error: "Aucun CV disponible." }, { status: 404 });
   }
 
   const { fileUrl, fileName } = cv;
+  const isInline = new URL(request.url).searchParams.get("inline") === "1";
+  const disposition = isInline ? "inline" : "attachment";
+  const headers = {
+    "Content-Type": "application/pdf",
+    "Content-Disposition": `${disposition}; filename="${encodeFilename(fileName)}"`,
+  };
 
   if (fileUrl.startsWith("http://") || fileUrl.startsWith("https://")) {
     try {
@@ -20,10 +26,7 @@ export async function GET() {
       const buf = Buffer.from(await res.arrayBuffer());
       return new NextResponse(buf, {
         status: 200,
-        headers: {
-          "Content-Type": "application/pdf",
-          "Content-Disposition": `attachment; filename="${encodeFilename(fileName)}"`,
-        },
+        headers,
       });
     } catch {
       return NextResponse.json({ error: "Téléchargement impossible." }, { status: 502 });
@@ -36,10 +39,7 @@ export async function GET() {
     const buf = await readFile(abs);
     return new NextResponse(buf, {
       status: 200,
-      headers: {
-        "Content-Type": "application/pdf",
-        "Content-Disposition": `attachment; filename="${encodeFilename(fileName)}"`,
-      },
+      headers,
     });
   } catch {
     return NextResponse.json({ error: "Fichier introuvable sur le serveur." }, { status: 404 });

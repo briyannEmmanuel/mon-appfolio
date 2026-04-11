@@ -40,17 +40,17 @@ export function AdminUploader({ kind, label, onUploaded }: Props) {
 
   return (
     <div className="space-y-2">
-      <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">{label}</label>
+      <label className="block text-sm font-medium text-zinc-700">{label}</label>
       <input
         type="file"
         accept={kind === "pdf" ? "application/pdf" : "image/jpeg,image/png,image/webp,image/svg+xml"}
         onChange={onChange}
         disabled={busy}
-        className="block w-full text-sm text-zinc-600 file:mr-4 file:rounded-md file:border-0 file:bg-zinc-100 file:px-3 file:py-2 file:text-sm file:font-medium dark:text-zinc-400 dark:file:bg-zinc-800"
+        className="block w-full text-sm text-zinc-600 file:mr-4 file:rounded-md file:border-0 file:bg-zinc-100 file:px-3 file:py-2 file:text-sm file:font-medium"
       />
       {busy ? <p className="text-xs text-zinc-500">Envoi en cours (max 20 Mo)…</p> : null}
       {error ? (
-        <p className="text-sm text-red-600 dark:text-red-400" role="alert">
+        <p className="text-sm text-red-600" role="alert">
           {error}
         </p>
       ) : null}

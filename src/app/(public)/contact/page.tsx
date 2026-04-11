@@ -25,16 +25,16 @@ export default async function ContactPage() {
       intro={t.contact.intro}
       maxWidthClass="max-w-xl"
     >
-      <section className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/60 md:p-8" aria-labelledby="reseaux-title">
-        <h2 id="reseaux-title" className="text-sm font-semibold tracking-wide text-sky-700 uppercase dark:text-sky-400">
+      <section className="internal-panel p-6 md:p-8" aria-labelledby="reseaux-title">
+        <h2 id="reseaux-title" className="text-sm font-semibold tracking-wide text-sky-700 uppercase">
           {t.contact.networksTitle}
         </h2>
         <SocialLinks profile={profile} className="mt-3" />
         {!profile?.linkedin && !profile?.github && !profile?.behance && !profile?.dribbble ? (
-          <p className="mt-2 text-sm text-slate-500 dark:text-slate-500">{t.contact.configureSocial}</p>
+          <p className="mt-2 text-sm text-slate-500">{t.contact.configureSocial}</p>
         ) : null}
       </section>
-      <ContactForm className="mt-10" messages={t.contact} />
+      <ContactForm className="internal-panel mt-8 p-6 md:p-8" messages={t.contact} />
     </PublicPageShell>
   );
 }

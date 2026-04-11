@@ -29,7 +29,7 @@ export function SocialLinks({ profile, className }: Props) {
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm font-medium text-zinc-700 underline-offset-4 hover:text-zinc-900 hover:underline dark:text-zinc-300 dark:hover:text-white"
+            className="text-sm font-medium text-zinc-700 underline-offset-4 hover:text-zinc-900 hover:underline"
           >
             {label[key]}
           </a>

@@ -17,8 +17,8 @@ export function ProjectCard({ project, copy, coverAlt }: Props) {
   const cover = project.images[0];
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-sm transition hover:border-sky-500/35 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-sky-500/30">
-      <Link href={`/projets/${project.slug}`} className="relative aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-slate-950">
+    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-sm transition hover:border-sky-500/35 hover:shadow-lg">
+      <Link href={`/projets/${project.slug}`} className="relative aspect-[16/10] overflow-hidden bg-slate-100">
         {cover ? (
           <PortfolioImage
             src={cover.url}
@@ -26,28 +26,28 @@ export function ProjectCard({ project, copy, coverAlt }: Props) {
             className="object-cover transition duration-300 group-hover:scale-[1.02]"
           />
         ) : (
-          <div className="flex h-full items-center justify-center text-sm text-slate-500 dark:text-slate-500">{copy.noImage}</div>
+          <div className="flex h-full items-center justify-center text-sm text-slate-500">{copy.noImage}</div>
         )}
-        <span className="absolute left-3 top-3 rounded-md bg-sky-600/95 px-2.5 py-1 text-xs font-medium text-white shadow-sm backdrop-blur-sm dark:bg-sky-500 dark:text-slate-950">
+        <span className="absolute left-3 top-3 rounded-md bg-sky-600/95 px-2.5 py-1 text-xs font-medium text-white shadow-sm backdrop-blur-sm">
           {project.category}
         </span>
       </Link>
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div>
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-50">
+          <h2 className="text-lg font-semibold text-slate-900">
             <Link
               href={`/projets/${project.slug}`}
-              className="underline-offset-2 hover:text-sky-700 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:hover:text-sky-400"
+              className="underline-offset-2 hover:text-sky-700 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
             >
               {project.title}
             </Link>
           </h2>
-          <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+          <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-600">
             {project.description}
           </p>
         </div>
         {project.role ? (
-          <p className="text-xs font-medium uppercase tracking-wide text-sky-700/90 dark:text-sky-400/90">
+          <p className="text-xs font-medium uppercase tracking-wide text-sky-700/90">
             {copy.role} : {project.role}
           </p>
         ) : null}
@@ -56,7 +56,7 @@ export function ProjectCard({ project, copy, coverAlt }: Props) {
             {stack.slice(0, 6).map((tech) => (
               <li
                 key={tech}
-                className="rounded-md border border-sky-500/25 bg-sky-500/10 px-2 py-0.5 text-xs text-sky-900 dark:text-sky-300"
+                className="rounded-md border border-sky-500/25 bg-sky-500/10 px-2 py-0.5 text-xs text-sky-900"
               >
                 {tech}
               </li>

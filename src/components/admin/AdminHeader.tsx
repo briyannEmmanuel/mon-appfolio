@@ -20,12 +20,12 @@ export function AdminHeader({
   return (
     <header
       data-collapsed={sidebarCollapsedDesktop ? "true" : "false"}
-      className="fixed top-0 left-0 right-0 z-[90] flex h-14 shrink-0 items-center gap-3 border-b border-zinc-200 bg-white/95 px-4 backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-900/95 md:h-16 md:gap-4 md:px-6 lg:left-64 lg:transition-[left] lg:duration-300 lg:ease-out data-[collapsed=true]:lg:left-[4.5rem]"
+      className="fixed top-0 left-0 right-0 z-[90] flex h-14 shrink-0 items-center gap-3 border-b border-zinc-200 bg-white/95 px-4 backdrop-blur-sm md:h-16 md:gap-4 md:px-6 lg:left-64 lg:transition-[left] lg:duration-300 lg:ease-out data-[collapsed=true]:lg:left-[4.5rem]"
     >
       <button
         type="button"
         onClick={onOpenSidebar}
-        className="inline-flex rounded-lg p-2 text-zinc-700 hover:bg-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 lg:hidden dark:text-zinc-200 dark:hover:bg-zinc-800/70 dark:focus-visible:outline-emerald-400"
+        className="inline-flex rounded-lg p-2 text-zinc-700 hover:bg-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 lg:hidden"
         aria-expanded={menuOpen}
         aria-controls="admin-sidebar"
         aria-label="Ouvrir le menu de navigation"
@@ -38,7 +38,7 @@ export function AdminHeader({
       <button
         type="button"
         onClick={onToggleSidebarDesktop}
-        className="hidden rounded-lg p-2 text-zinc-700 hover:bg-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-500 lg:inline-flex dark:text-zinc-200 dark:hover:bg-zinc-800/70 dark:focus-visible:outline-emerald-400"
+        className="hidden rounded-lg p-2 text-zinc-700 hover:bg-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-500 lg:inline-flex"
         aria-label={sidebarCollapsedDesktop ? "Agrandir la barre latérale" : "Réduire la barre latérale"}
         title={sidebarCollapsedDesktop ? "Agrandir le menu" : "Réduire le menu"}
       >
@@ -54,15 +54,15 @@ export function AdminHeader({
       </button>
 
       <div className="min-w-0 flex-1">
-        <h1 className="truncate text-base font-semibold tracking-tight text-zinc-900 md:text-lg dark:text-zinc-50">
+        <h1 className="truncate text-base font-semibold tracking-tight text-zinc-900 md:text-lg">
           {title}
         </h1>
-        <p className="hidden text-xs text-emerald-700 sm:block dark:text-emerald-400">Portefolio — administration</p>
+        <p className="hidden text-xs text-emerald-700 sm:block">Portefolio — administration</p>
       </div>
 
       <Link
         href="/"
-        className="shrink-0 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-800 transition hover:bg-emerald-100 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-200 dark:hover:bg-emerald-900/40 sm:text-sm"
+        className="shrink-0 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-800 transition hover:bg-emerald-100 sm:text-sm"
       >
         Voir le site
       </Link>

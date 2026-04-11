@@ -24,48 +24,50 @@ export default async function AboutPage() {
 
   return (
     <PublicPageShell eyebrow={t.nav.about} title={t.about.title} maxWidthClass="max-w-3xl">
-      {profile?.bio ? (
-        <p className="text-lg leading-relaxed text-slate-600 dark:text-slate-400">{profile.bio}</p>
-      ) : (
-        <p className="text-slate-600 dark:text-slate-400">{t.about.noBio}</p>
-      )}
+      <section className="internal-panel p-6 md:p-8">
+        {profile?.bio ? (
+          <p className="text-lg leading-relaxed text-slate-600">{profile.bio}</p>
+        ) : (
+          <p className="text-slate-600">{t.about.noBio}</p>
+        )}
+      </section>
 
       {profile?.valuesText ? (
-        <section className="mt-12" aria-labelledby="valeurs-title">
-          <h2 id="valeurs-title" className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+        <section className="internal-panel mt-8 p-6 md:p-8" aria-labelledby="valeurs-title">
+          <h2 id="valeurs-title" className="text-xl font-semibold text-slate-900">
             {t.about.values}
           </h2>
-          <p className="mt-3 leading-relaxed text-slate-600 dark:text-slate-400">{profile.valuesText}</p>
+          <p className="mt-3 leading-relaxed text-slate-600">{profile.valuesText}</p>
         </section>
       ) : null}
 
       {profile?.workMethod ? (
-        <section className="mt-10" aria-labelledby="methode-title">
-          <h2 id="methode-title" className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+        <section className="internal-panel mt-8 p-6 md:p-8" aria-labelledby="methode-title">
+          <h2 id="methode-title" className="text-xl font-semibold text-slate-900">
             {t.about.method}
           </h2>
-          <p className="mt-3 leading-relaxed text-slate-600 dark:text-slate-400">{profile.workMethod}</p>
+          <p className="mt-3 leading-relaxed text-slate-600">{profile.workMethod}</p>
         </section>
       ) : null}
 
-      <section className="mt-14" aria-labelledby="skills-title">
-        <h2 id="skills-title" className="text-xl font-semibold text-slate-900 dark:text-slate-50">
+      <section className="internal-panel mt-8 p-6 md:p-8" aria-labelledby="skills-title">
+        <h2 id="skills-title" className="text-xl font-semibold text-slate-900">
           {t.about.skills}
         </h2>
         {skills.length === 0 ? (
-          <p className="mt-4 text-slate-600 dark:text-slate-400">{t.about.noSkills}</p>
+          <p className="mt-4 text-slate-600">{t.about.noSkills}</p>
         ) : (
           <div className="mt-6 space-y-8">
             {tech.length > 0 ? (
               <div>
-                <h3 className="text-sm font-semibold tracking-wide text-sky-700 uppercase dark:text-sky-400">
+                <h3 className="text-sm font-semibold tracking-wide text-sky-700 uppercase">
                   {t.about.tech}
                 </h3>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {tech.map((s) => (
                     <li
                       key={s.id}
-                      className="rounded-lg border border-sky-500/25 bg-sky-500/10 px-3 py-1.5 text-sm text-sky-900 dark:text-sky-300"
+                      className="internal-chip text-sm"
                     >
                       {s.label}
                     </li>
@@ -75,14 +77,14 @@ export default async function AboutPage() {
             ) : null}
             {design.length > 0 ? (
               <div>
-                <h3 className="text-sm font-semibold tracking-wide text-sky-700 uppercase dark:text-sky-400">
+                <h3 className="text-sm font-semibold tracking-wide text-sky-700 uppercase">
                   {t.about.design}
                 </h3>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {design.map((s) => (
                     <li
                       key={s.id}
-                      className="rounded-lg border border-sky-500/25 bg-sky-500/10 px-3 py-1.5 text-sm text-sky-900 dark:bg-slate-800 dark:text-sky-300"
+                      className="internal-chip text-sm"
                     >
                       {s.label}
                     </li>
@@ -92,14 +94,14 @@ export default async function AboutPage() {
             ) : null}
             {other.length > 0 ? (
               <div>
-                <h3 className="text-sm font-semibold tracking-wide text-sky-700 uppercase dark:text-sky-400">
+                <h3 className="text-sm font-semibold tracking-wide text-sky-700 uppercase">
                   {t.about.other}
                 </h3>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {other.map((s) => (
                     <li
                       key={s.id}
-                      className="rounded-lg border border-sky-500/25 bg-sky-500/10 px-3 py-1.5 text-sm text-sky-900 dark:text-sky-300"
+                      className="internal-chip text-sm"
                     >
                       {s.label}
                     </li>

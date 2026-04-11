@@ -6,12 +6,12 @@ export const metadata: Metadata = {
 };
 
 const field =
-  "mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50";
+  "mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-zinc-900";
 
 export default function AdminNewProjectPage() {
   return (
     <div>
-      <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">Nouveau projet</h1>
+      <h1 className="text-2xl font-bold text-zinc-900">Nouveau projet</h1>
       <form action={createProject} className="mt-8 max-w-2xl space-y-4">
         <div>
           <label htmlFor="title" className="block text-sm font-medium">
@@ -93,7 +93,7 @@ export default function AdminNewProjectPage() {
           </label>
           <input id="order" name="order" type="number" defaultValue={0} className={field} />
         </div>
-        <button type="submit" className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white dark:bg-zinc-100 dark:text-zinc-900">
+        <button type="submit" className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white">
           Créer
         </button>
       </form>

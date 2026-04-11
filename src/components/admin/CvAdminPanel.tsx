@@ -25,10 +25,10 @@ export function CvAdminPanel({ currentVersion }: Props) {
           setFileName(originalName.replace(/[^\w.\-àâäéèêëïîôùûüç ]+/gi, "_") || "CV.pdf");
         }}
       />
-      <form action={setActiveCv} className="space-y-4 rounded-xl border border-zinc-200 bg-white p-6 dark:border-zinc-700 dark:bg-zinc-900">
+      <form action={setActiveCv} className="space-y-4 rounded-xl border border-zinc-200 bg-white p-6">
         <input type="hidden" name="fileUrl" value={effectiveUrl} />
         <div>
-          <label htmlFor="cv-manual-url" className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
+          <label htmlFor="cv-manual-url" className="block text-sm font-medium text-zinc-700">
             Ou URL publique du PDF (sans upload)
           </label>
           <input
@@ -37,11 +37,11 @@ export function CvAdminPanel({ currentVersion }: Props) {
             value={manualUrl}
             onChange={(e) => setManualUrl(e.target.value)}
             placeholder="https://…"
-            className="mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50"
+            className="mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-zinc-900"
           />
         </div>
         <div>
-          <label htmlFor="cv-fileName" className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
+          <label htmlFor="cv-fileName" className="block text-sm font-medium text-zinc-700">
             Nom du fichier au téléchargement
           </label>
           <input
@@ -50,11 +50,11 @@ export function CvAdminPanel({ currentVersion }: Props) {
             value={fileName}
             onChange={(e) => setFileName(e.target.value)}
             required
-            className="mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50"
+            className="mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-zinc-900"
           />
         </div>
         <div>
-          <label htmlFor="cv-version" className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
+          <label htmlFor="cv-version" className="block text-sm font-medium text-zinc-700">
             Libellé de version (optionnel)
           </label>
           <input
@@ -62,12 +62,12 @@ export function CvAdminPanel({ currentVersion }: Props) {
             name="version"
             value={version}
             onChange={(e) => setVersion(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50"
+            className="mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-zinc-900"
             placeholder="2026-04"
           />
         </div>
         {!effectiveUrl ? (
-          <p className="text-sm text-amber-800 dark:text-amber-200">
+          <p className="text-sm text-amber-800">
             Uploadez un PDF ou saisissez une URL publique vers le fichier.
           </p>
         ) : null}
@@ -77,7 +77,7 @@ export function CvAdminPanel({ currentVersion }: Props) {
         <button
           type="submit"
           disabled={!effectiveUrl}
-          className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900"
+          className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
         >
           Enregistrer comme CV actif
         </button>

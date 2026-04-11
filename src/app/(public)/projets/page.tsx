@@ -32,7 +32,7 @@ export default async function ProjectsPage({ searchParams }: Props) {
 
   return (
     <PublicPageShell eyebrow={t.nav.projects} title={t.projectsPage.title} intro={t.projectsPage.intro}>
-      <div className="mt-4">
+      <div className="internal-panel mt-4 p-4 md:p-5">
         <ProjectCategoryFilters
           categories={categories}
           active={cat}
@@ -41,9 +41,9 @@ export default async function ProjectsPage({ searchParams }: Props) {
         />
       </div>
       {projects.length === 0 ? (
-        <p className="mt-12 text-center text-slate-600 dark:text-slate-400">
+        <p className="mt-12 text-center text-slate-600">
           {t.projectsPage.emptyFilter}{" "}
-          <Link href="/projets" className="font-semibold text-sky-700 underline dark:text-sky-400">
+          <Link href="/projets" className="font-semibold text-sky-700 underline">
             {t.projectsPage.seeAllProjects}
           </Link>
           .

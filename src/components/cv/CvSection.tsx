@@ -4,7 +4,6 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { useEffect, useId, useState } from "react";
 
 type Props = {
-  fileUrl: string;
   fileName: string;
   labels: Pick<
     Dictionary["cvPage"],
@@ -18,9 +17,10 @@ type Props = {
   >;
 };
 
-export function CvSection({ fileUrl, fileName, labels }: Props) {
+export function CvSection({ fileName, labels }: Props) {
   const [open, setOpen] = useState(false);
   const titleId = useId();
+  const previewSrc = "/api/cv/download?inline=1";
 
   useEffect(() => {
     if (!open) return;
@@ -37,25 +37,25 @@ export function CvSection({ fileUrl, fileName, labels }: Props) {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="inline-flex items-center justify-center rounded-lg bg-sky-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-sky-700 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
+          className="inline-flex items-center justify-center rounded-lg bg-sky-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-sky-700"
         >
           {labels.readFullscreen}
         </button>
         <a
           href="/api/cv/download"
           download={fileName}
-          className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-900 shadow-sm transition hover:border-sky-500/50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-50 dark:hover:border-sky-500/40"
+          className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-900 shadow-sm transition hover:border-sky-500/50"
         >
           {labels.downloadPdf}
         </a>
       </div>
 
-      <section aria-labelledby="cv-inline-title" className="rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/50">
+      <section aria-labelledby="cv-inline-title" className="rounded-xl border border-slate-200 bg-slate-50">
         <h2 id="cv-inline-title" className="sr-only">
           {labels.previewSr}
         </h2>
-        <div className="relative min-h-[70vh] w-full overflow-hidden rounded-xl bg-white dark:bg-slate-950">
-          <iframe title={labels.iframePdf} src={fileUrl} className="h-[70vh] w-full border-0" />
+        <div className="relative min-h-[70vh] w-full overflow-hidden rounded-xl bg-white">
+          <iframe title={labels.iframePdf} src={previewSrc} className="h-[70vh] w-full border-0" />
         </div>
       </section>
 
@@ -80,7 +80,7 @@ export function CvSection({ fileUrl, fileName, labels }: Props) {
           </div>
           <iframe
             title={labels.iframeFullscreen}
-            src={fileUrl}
+            src={previewSrc}
             className="min-h-0 w-full flex-1 rounded-lg border-0 bg-white"
           />
         </div>
