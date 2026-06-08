@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { adminLabelClass } from "@/lib/admin/ui-classes";
 
 type Props = {
   kind: "image" | "pdf";
@@ -40,15 +41,15 @@ export function AdminUploader({ kind, label, onUploaded }: Props) {
 
   return (
     <div className="space-y-2">
-      <label className="block text-sm font-medium text-zinc-700">{label}</label>
+      <label className={adminLabelClass}>{label}</label>
       <input
         type="file"
         accept={kind === "pdf" ? "application/pdf" : "image/jpeg,image/png,image/webp,image/svg+xml"}
         onChange={onChange}
         disabled={busy}
-        className="block w-full text-sm text-zinc-600 file:mr-4 file:rounded-md file:border-0 file:bg-zinc-100 file:px-3 file:py-2 file:text-sm file:font-medium"
+        className="block w-full text-sm text-slate-600 file:mr-4 file:rounded-md file:border-0 file:bg-sky-100 file:px-3 file:py-2 file:text-sm file:font-medium file:text-sky-800 hover:file:bg-sky-200"
       />
-      {busy ? <p className="text-xs text-zinc-500">Envoi en cours (max 20 Mo)…</p> : null}
+      {busy ? <p className="text-xs text-slate-500">Envoi en cours (max 20 Mo)…</p> : null}
       {error ? (
         <p className="text-sm text-red-600" role="alert">
           {error}

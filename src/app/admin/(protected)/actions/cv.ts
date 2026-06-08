@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db/client";
 import { assertAdmin } from "@/lib/auth/admin-guard";
+import { adminPathWithToast } from "@/lib/admin/toast";
 
 export async function setActiveCv(formData: FormData) {
   await assertAdmin();
@@ -31,7 +32,7 @@ export async function setActiveCv(formData: FormData) {
   revalidatePath("/cv");
   revalidatePath("/");
   revalidatePath("/admin/cv");
-  redirect("/admin/cv");
+  redirect(adminPathWithToast("/admin/cv", "CV actif mis à jour."));
 }
 
 export async function setActiveCvById(formData: FormData) {
@@ -47,7 +48,7 @@ export async function setActiveCvById(formData: FormData) {
   revalidatePath("/cv");
   revalidatePath("/");
   revalidatePath("/admin/cv");
-  redirect("/admin/cv");
+  redirect(adminPathWithToast("/admin/cv", "Version activée."));
 }
 
 export async function deleteCvFile(formData: FormData) {
@@ -58,5 +59,5 @@ export async function deleteCvFile(formData: FormData) {
   revalidatePath("/cv");
   revalidatePath("/");
   revalidatePath("/admin/cv");
-  redirect("/admin/cv");
+  redirect(adminPathWithToast("/admin/cv", "Fichier CV supprimé."));
 }

@@ -180,9 +180,11 @@ export function FigmaHome({ locale, dictionary, profile, cv, projects, designs, 
                 <span className="text-sm text-sky-800">{heroBadge}</span>
               </div>
 
-              <h1 className="text-5xl font-bold tracking-tight md:text-6xl lg:text-7xl">
-                <span className="mb-2 block text-slate-800">{c.hero.greeting}</span>
-                <span className="block text-6xl text-sky-600 md:text-7xl lg:text-8xl">{heroName}</span>
+              <h1 className="font-bold tracking-tight">
+                <span className="mb-2 block text-xl text-slate-800 md:text-2xl lg:text-3xl">
+                  {c.hero.greeting}
+                </span>
+                <span className="block text-3xl text-sky-600 md:text-4xl lg:text-5xl">{heroName}</span>
               </h1>
 
               <p className="mx-auto max-w-2xl text-xl leading-relaxed text-slate-600 lg:mx-0">
@@ -253,16 +255,16 @@ export function FigmaHome({ locale, dictionary, profile, cv, projects, designs, 
               </div>
             </div>
 
-            <div className="relative w-full max-w-md flex-1">
-              <div aria-hidden className="absolute inset-0 rotate-6 rounded-3xl bg-sky-400" />
-              <div className="relative overflow-hidden rounded-3xl border-4 border-white shadow-2xl">
+            <div className="relative w-full max-w-xs flex-1 sm:max-w-sm">
+              <div aria-hidden className="absolute inset-0 rotate-6 rounded-2xl bg-sky-400" />
+              <div className="relative overflow-hidden rounded-2xl border-2 border-white shadow-xl">
                 <div className="relative aspect-square w-full">
                   <Image
                     src={portraitSrc}
                     alt={portraitAlt}
                     fill
                     className="object-cover"
-                    sizes="(max-width: 1024px) 90vw, 400px"
+                    sizes="(max-width: 640px) 80vw, 320px"
                     priority
                   />
                 </div>

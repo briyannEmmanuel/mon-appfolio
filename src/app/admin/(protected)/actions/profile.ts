@@ -1,8 +1,10 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db/client";
 import { assertAdmin } from "@/lib/auth/admin-guard";
+import { adminPathWithToast } from "@/lib/admin/toast";
 
 export async function updateProfile(formData: FormData) {
   await assertAdmin();
@@ -39,6 +41,7 @@ export async function updateProfile(formData: FormData) {
   revalidatePath("/", "layout");
   revalidatePath("/a-propos");
   revalidatePath("/contact");
+  redirect(adminPathWithToast("/admin/profil", "Profil enregistré."));
 }
 
 function emptyToNull(s: string) {

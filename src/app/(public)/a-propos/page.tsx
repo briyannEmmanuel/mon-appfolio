@@ -23,7 +23,7 @@ export default async function AboutPage() {
   );
 
   return (
-    <PublicPageShell eyebrow={t.nav.about} title={t.about.title} maxWidthClass="max-w-3xl">
+    <PublicPageShell title={t.about.title} maxWidthClass="max-w-3xl">
       <section className="internal-panel p-6 md:p-8">
         {profile?.bio ? (
           <p className="text-lg leading-relaxed text-slate-600">{profile.bio}</p>

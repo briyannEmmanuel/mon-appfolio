@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { updateStaticPage } from "@/app/admin/(protected)/actions/static-pages";
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { listStaticPagesAdmin } from "@/lib/db/queries/admin";
 
 export const metadata: Metadata = {
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 const field =
-  "mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 font-mono text-sm text-zinc-900";
+  "admin-input font-mono text-sm";
 
 const LABELS: Record<string, string> = {
   "mentions-legales": "Mentions légales",
@@ -22,18 +23,18 @@ export default async function AdminLegalPagesPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-zinc-900">Pages légales</h1>
-      <p className="mt-2 text-sm text-zinc-600">
-        Texte affiché sur le site public. Séparez les paragraphes par une ligne vide. Versions français et anglais.
-      </p>
+      <AdminPageHeader
+        title="Pages légales"
+        description="Texte affiché sur le site public. Séparez les paragraphes par une ligne vide. Versions français et anglais."
+      />
 
-      <div className="mt-10 space-y-12">
+      <div className="mt-6 space-y-8">
         {slugs.map((slug) => {
           const row = bySlug[slug];
           return (
-            <form key={slug} action={updateStaticPage} className="max-w-4xl space-y-4 rounded-xl border border-zinc-200 bg-white p-6">
+            <form key={slug} action={updateStaticPage} className="max-w-4xl space-y-4 admin-card p-6">
               <input type="hidden" name="slug" value={slug} />
-              <h2 className="text-lg font-semibold text-zinc-900">{LABELS[slug] ?? slug}</h2>
+              <h2 className="text-lg font-semibold text-slate-900">{LABELS[slug] ?? slug}</h2>
               <div>
                 <label htmlFor={`${slug}-fr`} className="block text-sm font-medium">
                   Contenu (français)
@@ -60,7 +61,7 @@ export default async function AdminLegalPagesPage() {
                   placeholder={"Paragraph 1\n\nParagraph 2"}
                 />
               </div>
-              <button type="submit" className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white">
+              <button type="submit" className="admin-btn-primary">
                 Enregistrer « {LABELS[slug] ?? slug} »
               </button>
             </form>

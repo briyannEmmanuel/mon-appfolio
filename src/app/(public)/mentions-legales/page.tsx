@@ -21,7 +21,6 @@ export default async function LegalPage() {
 
   return (
     <PublicPageShell
-      eyebrow={locale === "en" ? "Legal" : "Légal"}
       title={t.legal.title}
       intro={
         body

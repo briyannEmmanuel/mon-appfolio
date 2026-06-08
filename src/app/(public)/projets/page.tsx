@@ -31,7 +31,7 @@ export default async function ProjectsPage({ searchParams }: Props) {
   const cardLabels = pickPortfolioCardLabels(t.cards);
 
   return (
-    <PublicPageShell eyebrow={t.nav.projects} title={t.projectsPage.title} intro={t.projectsPage.intro}>
+    <PublicPageShell title={t.projectsPage.title} intro={t.projectsPage.intro}>
       <div className="internal-panel mt-4 p-4 md:p-5">
         <ProjectCategoryFilters
           categories={categories}

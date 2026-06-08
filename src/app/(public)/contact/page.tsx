@@ -19,12 +19,7 @@ export default async function ContactPage() {
   const t = getDictionary(locale);
 
   return (
-    <PublicPageShell
-      eyebrow={t.nav.contact}
-      title={t.contact.title}
-      intro={t.contact.intro}
-      maxWidthClass="max-w-xl"
-    >
+    <PublicPageShell title={t.contact.title} intro={t.contact.intro} maxWidthClass="max-w-xl">
       <section className="internal-panel p-6 md:p-8" aria-labelledby="reseaux-title">
         <h2 id="reseaux-title" className="text-sm font-semibold tracking-wide text-sky-700 uppercase">
           {t.contact.networksTitle}

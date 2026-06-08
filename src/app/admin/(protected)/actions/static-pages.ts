@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db/client";
 import { assertAdmin } from "@/lib/auth/admin-guard";
+import { adminPathWithToast } from "@/lib/admin/toast";
 
 const LEGAL_SLUGS = ["mentions-legales", "confidentialite"] as const;
 
@@ -21,5 +22,5 @@ export async function updateStaticPage(formData: FormData) {
     update: { bodyFr, bodyEn },
   });
   revalidatePath(slug === "mentions-legales" ? "/mentions-legales" : "/confidentialite");
-  redirect("/admin/pages-legales");
+  redirect(adminPathWithToast("/admin/pages-legales", "Page enregistrée."));
 }

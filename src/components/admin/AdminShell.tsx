@@ -1,26 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { AdminHeader } from "@/components/admin/AdminHeader";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
-import { getAdminPageTitle } from "@/config/admin-nav";
+import { AdminToast } from "@/components/admin/AdminToast";
 
 type Props = {
   children: React.ReactNode;
+  unreadMessages?: number;
 };
 
 const STORAGE_KEY = "portefolio-admin-sidebar-collapsed";
 
-/** Hauteurs alignées uniquement sur le header (h-14 / md:h-16). */
-const MAIN_TOP = "pt-14 md:pt-16";
-const MAIN_MIN_H = "min-h-[calc(100dvh-3.5rem)] md:min-h-[calc(100dvh-4rem)]";
-
-export function AdminShell({ children }: Props) {
+export function AdminShell({ children, unreadMessages = 0 }: Props) {
   const pathname = usePathname();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [desktopCollapsed, setDesktopCollapsed] = useState(false);
-  const title = getAdminPageTitle(pathname);
+  const [prefsReady, setPrefsReady] = useState(false);
 
   useEffect(() => {
     try {
@@ -28,8 +24,12 @@ export function AdminShell({ children }: Props) {
       if (v === "1") setDesktopCollapsed(true);
     } catch {
       /* ignore */
+    } finally {
+      setPrefsReady(true);
     }
   }, []);
+
+  const collapsed = prefsReady && desktopCollapsed;
 
   useEffect(() => {
     setSidebarOpen(false);
@@ -56,23 +56,32 @@ export function AdminShell({ children }: Props) {
     });
   }
 
-  const sidebarWidthLg = desktopCollapsed ? "lg:w-[4.5rem]" : "lg:w-64";
-  const mainMarginLg = desktopCollapsed ? "lg:ml-[4.5rem]" : "lg:ml-64";
+  const sidebarWidthLg = collapsed ? "lg:w-[4.5rem]" : "lg:w-64";
+  const mainMarginLg = collapsed ? "lg:ml-[4.5rem]" : "lg:ml-64";
 
   return (
-    <div className="min-h-screen bg-zinc-50">
-      <AdminHeader
-        title={title}
-        menuOpen={sidebarOpen}
-        onOpenSidebar={() => setSidebarOpen(true)}
-        sidebarCollapsedDesktop={desktopCollapsed}
-        onToggleSidebarDesktop={toggleDesktopCollapse}
-      />
+    <div className="admin-shell">
+      <Suspense fallback={null}>
+        <AdminToast />
+      </Suspense>
+
+      <button
+        type="button"
+        onClick={() => setSidebarOpen(true)}
+        className="fixed top-4 left-4 z-[80] inline-flex rounded-lg border border-slate-200 bg-white p-2 text-slate-700 shadow-sm transition hover:bg-slate-50 lg:hidden"
+        aria-expanded={sidebarOpen}
+        aria-controls="admin-sidebar"
+        aria-label="Ouvrir le menu"
+      >
+        <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
 
       {sidebarOpen ? (
         <button
           type="button"
-          className="fixed top-0 left-0 right-0 bottom-0 z-[88] bg-zinc-950/50 backdrop-blur-sm lg:hidden"
+          className="admin-overlay fixed top-0 right-0 bottom-0 left-0 z-[88] lg:hidden"
           aria-label="Fermer le menu"
           onClick={() => setSidebarOpen(false)}
         />
@@ -81,16 +90,23 @@ export function AdminShell({ children }: Props) {
       <aside
         id="admin-sidebar"
         className={
-          "fixed top-0 bottom-0 left-0 z-[92] flex w-[min(18rem,88vw)] flex-col overflow-hidden border-r border-zinc-200/90 bg-white shadow-xl transition-transform duration-200 ease-out lg:shadow-none lg:transition-[width] lg:duration-300 lg:ease-out " +
+          "admin-sidebar fixed top-0 bottom-0 left-0 z-[92] flex w-[min(18rem,88vw)] flex-col overflow-hidden shadow-lg transition-transform duration-200 ease-out lg:shadow-none lg:transition-[width] lg:duration-300 lg:ease-out " +
           sidebarWidthLg +
           " " +
           (sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0")
         }
       >
-        <AdminSidebar onNavigate={() => setSidebarOpen(false)} desktopCollapsed={desktopCollapsed} />
+        <AdminSidebar
+          onNavigate={() => setSidebarOpen(false)}
+          desktopCollapsed={collapsed}
+          onToggleDesktopCollapse={toggleDesktopCollapse}
+          unreadMessages={unreadMessages}
+        />
       </aside>
 
-      <main className={`mx-auto w-full max-w-6xl overflow-y-auto overscroll-contain p-4 md:p-6 lg:p-8 lg:transition-[margin-left] lg:duration-300 lg:ease-out ${mainMarginLg} ${MAIN_TOP} ${MAIN_MIN_H}`}>
+      <main
+        className={`min-h-screen overflow-y-auto overscroll-contain p-4 pt-16 md:p-6 md:pt-16 lg:p-8 lg:pt-8 lg:transition-[margin-left] lg:duration-300 lg:ease-out ${mainMarginLg} mx-auto w-full max-w-6xl`}
+      >
         {children}
       </main>
     </div>

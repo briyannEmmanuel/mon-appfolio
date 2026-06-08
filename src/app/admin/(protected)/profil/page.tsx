@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { updateProfile } from "@/app/admin/(protected)/actions/profile";
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { AdminProfileForm } from "@/components/admin/AdminProfileForm";
 import { getProfile } from "@/lib/db/queries/profile";
 
@@ -12,10 +13,10 @@ export default async function AdminProfilePage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-zinc-900">Profil</h1>
-      <p className="mt-2 text-sm text-zinc-600">
-        Ces informations alimentent l’accueil, le pied de page et la page contact.
-      </p>
+      <AdminPageHeader
+        title="Profil"
+        description="Ces informations alimentent l’accueil, le pied de page et la page contact."
+      />
       <AdminProfileForm
         action={updateProfile}
         defaults={{

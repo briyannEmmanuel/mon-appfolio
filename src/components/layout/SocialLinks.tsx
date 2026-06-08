@@ -10,9 +10,13 @@ const label = {
 type Props = {
   profile: Profile | null;
   className?: string;
+  linkClassName?: string;
 };
 
-export function SocialLinks({ profile, className }: Props) {
+const defaultLinkClassName =
+  "text-sm font-medium text-zinc-700 underline-offset-4 hover:text-zinc-900 hover:underline";
+
+export function SocialLinks({ profile, className, linkClassName = defaultLinkClassName }: Props) {
   if (!profile) return null;
 
   const items = (Object.keys(label) as (keyof typeof label)[])
@@ -29,7 +33,7 @@ export function SocialLinks({ profile, className }: Props) {
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm font-medium text-zinc-700 underline-offset-4 hover:text-zinc-900 hover:underline"
+            className={linkClassName}
           >
             {label[key]}
           </a>

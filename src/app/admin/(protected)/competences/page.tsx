@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { createSkill, deleteSkill, updateSkill } from "@/app/admin/(protected)/actions/skills";
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { listSkillsAdmin } from "@/lib/db/queries/admin";
 
 export const metadata: Metadata = {
@@ -7,21 +8,25 @@ export const metadata: Metadata = {
 };
 
 const field =
-  "mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-zinc-900";
+  "admin-input";
 
 export default async function AdminSkillsPage() {
   const skills = await listSkillsAdmin();
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-zinc-900">Compétences</h1>
-      <p className="mt-2 text-sm text-zinc-600">
-        Libellés affichés sur la page À propos. Catégorie : <code className="text-xs">tech</code> (pile technique),{" "}
-        <code className="text-xs">design</code> (design), <code className="text-xs">other</code> (autre).
-      </p>
+      <AdminPageHeader
+        title="Compétences"
+        description={
+          <>
+            Libellés affichés sur la page À propos. Catégories : <code className="admin-code">tech</code>,{" "}
+            <code className="admin-code">design</code>, <code className="admin-code">other</code>.
+          </>
+        }
+      />
 
-      <form action={createSkill} className="mt-8 max-w-2xl space-y-4 rounded-xl border border-zinc-200 bg-white p-6">
-        <h2 className="text-sm font-semibold text-zinc-900">Ajouter une compétence</h2>
+      <form action={createSkill} className="admin-card mt-6 max-w-2xl space-y-4 p-6">
+        <h2 className="admin-section-title">Ajouter une compétence</h2>
         <div>
           <label htmlFor="label" className="block text-sm font-medium">
             Libellé *
@@ -38,14 +43,14 @@ export default async function AdminSkillsPage() {
             <option value="other">other</option>
           </select>
         </div>
-        <button type="submit" className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white">
+        <button type="submit" className="admin-btn-primary">
           Ajouter
         </button>
       </form>
 
-      <ul className="mt-10 divide-y divide-zinc-200 rounded-xl border border-zinc-200 bg-white">
+      <ul className="admin-card admin-list-divider mt-10 divide-y">
         {skills.length === 0 ? (
-          <li className="p-6 text-sm text-zinc-500">Aucune compétence.</li>
+          <li className="p-6 text-sm text-slate-500">Aucune compétence.</li>
         ) : (
           skills.map((s) => (
             <li key={s.id} className="p-4">
@@ -53,11 +58,11 @@ export default async function AdminSkillsPage() {
                 <input type="hidden" name="id" value={s.id} />
                 <div className="grid gap-3 md:grid-cols-[1fr_140px_100px]">
                   <div>
-                    <label className="block text-xs font-medium text-zinc-600">Libellé</label>
+                    <label className="admin-label text-xs">Libellé</label>
                     <input name="label" defaultValue={s.label} required className={field} />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-zinc-600">Catégorie</label>
+                    <label className="admin-label text-xs">Catégorie</label>
                     <select name="category" defaultValue={s.category} className={field}>
                       <option value="tech">tech</option>
                       <option value="design">design</option>
@@ -65,12 +70,12 @@ export default async function AdminSkillsPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-zinc-600">Ordre</label>
+                    <label className="admin-label text-xs">Ordre</label>
                     <input name="order" type="number" defaultValue={s.order} className={field} />
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
-                  <button type="submit" className="text-sm font-medium text-zinc-700 underline">
+                  <button type="submit" className="admin-link-action">
                     Enregistrer
                   </button>
                   <button formAction={deleteSkill} type="submit" className="text-sm text-red-600">

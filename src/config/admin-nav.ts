@@ -13,6 +13,45 @@ export const ADMIN_NAV = [
 
 export type AdminNavItem = (typeof ADMIN_NAV)[number];
 
+export type AdminNavBadgeKey = "messages";
+
+export type AdminNavGroupItem = {
+  href: string;
+  label: string;
+  badgeKey?: AdminNavBadgeKey;
+};
+
+export const ADMIN_NAV_GROUPS: { label: string; items: AdminNavGroupItem[] }[] = [
+  {
+    label: "Vue d'ensemble",
+    items: [{ href: "/admin", label: "Tableau de bord" }],
+  },
+  {
+    label: "Contenu",
+    items: [
+      { href: "/admin/projets", label: "Projets" },
+      { href: "/admin/designs", label: "Designs" },
+      { href: "/admin/medias", label: "Médias" },
+      { href: "/admin/cv", label: "CV" },
+    ],
+  },
+  {
+    label: "Site",
+    items: [
+      { href: "/admin/services", label: "Services" },
+      { href: "/admin/competences", label: "Compétences" },
+      { href: "/admin/pages-legales", label: "Pages légales" },
+    ],
+  },
+  {
+    label: "Compte",
+    items: [
+      { href: "/admin/profil", label: "Profil" },
+      { href: "/admin/messages", label: "Messages", badgeKey: "messages" },
+    ],
+  },
+];
+
 export function getAdminPageTitle(pathname: string): string {
   if (pathname === "/admin") return "Tableau de bord";
   const rest = [...ADMIN_NAV].filter((n) => n.href !== "/admin");

@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db/client";
 import { assertAdmin } from "@/lib/auth/admin-guard";
+import { adminPathWithToast } from "@/lib/admin/toast";
 
 const ALLOWED_CATEGORIES = ["tech", "design", "other"] as const;
 
@@ -28,7 +29,7 @@ export async function createSkill(formData: FormData) {
   });
   revalidatePath("/a-propos");
   revalidatePath("/");
-  redirect("/admin/competences");
+  redirect(adminPathWithToast("/admin/competences", "Compétence ajoutée."));
 }
 
 export async function updateSkill(formData: FormData) {
@@ -45,7 +46,7 @@ export async function updateSkill(formData: FormData) {
   });
   revalidatePath("/a-propos");
   revalidatePath("/");
-  redirect("/admin/competences");
+  redirect(adminPathWithToast("/admin/competences", "Compétence enregistrée."));
 }
 
 export async function deleteSkill(formData: FormData) {
@@ -55,5 +56,5 @@ export async function deleteSkill(formData: FormData) {
   await prisma.skill.delete({ where: { id } });
   revalidatePath("/a-propos");
   revalidatePath("/");
-  redirect("/admin/competences");
+  redirect(adminPathWithToast("/admin/competences", "Compétence supprimée."));
 }

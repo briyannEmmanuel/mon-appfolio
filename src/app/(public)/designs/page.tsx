@@ -20,7 +20,7 @@ export default async function DesignsPage() {
   const cardLabels = pickPortfolioCardLabels(t.cards);
 
   return (
-    <PublicPageShell eyebrow={t.nav.designs} title={t.designsPage.title} intro={t.designsPage.intro}>
+    <PublicPageShell title={t.designsPage.title} intro={t.designsPage.intro}>
       {designs.length === 0 ? (
         <p className="text-slate-600">{t.designsPage.empty}</p>
       ) : (

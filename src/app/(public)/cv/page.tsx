@@ -19,7 +19,7 @@ export default async function CvPage() {
 
   if (!cv) {
     return (
-      <PublicPageShell eyebrow={t.nav.cv} title={t.cvPage.title} maxWidthClass="max-w-3xl">
+      <PublicPageShell title={t.cvPage.title} maxWidthClass="max-w-3xl">
         <div
           className="internal-panel rounded-2xl border-amber-200/80 bg-amber-50 p-8 text-amber-950"
           role="alert"
@@ -42,7 +42,7 @@ export default async function CvPage() {
   };
 
   return (
-    <PublicPageShell eyebrow={t.nav.cv} title={t.cvPage.title} maxWidthClass="max-w-5xl">
+    <PublicPageShell title={t.cvPage.title} maxWidthClass="max-w-5xl">
       {cv.version ? (
         <p className="internal-panel -mt-4 mb-8 inline-flex px-4 py-2 text-sm text-slate-500">
           {t.cvPage.updated} : {cv.version}

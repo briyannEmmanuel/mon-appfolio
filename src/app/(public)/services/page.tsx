@@ -18,7 +18,7 @@ export default async function ServicesPage() {
   const t = getDictionary(locale);
 
   return (
-    <PublicPageShell eyebrow={t.nav.services} title={t.servicesPage.title} intro={t.servicesPage.intro}>
+    <PublicPageShell title={t.servicesPage.title} intro={t.servicesPage.intro}>
       {services.length === 0 ? (
         <p className="text-slate-600">{t.servicesPage.empty}</p>
       ) : (
@@ -26,7 +26,7 @@ export default async function ServicesPage() {
           {services.map((s) => (
             <li
               key={s.id}
-              className="internal-panel flex flex-col border-l-4 border-l-sky-500 p-8 transition hover:-translate-y-0.5 hover:border-sky-400"
+              className="internal-panel flex flex-col border-l-4 border-l-[#04BBFF] p-8 transition hover:-translate-y-0.5"
             >
               <h2 className="text-lg font-semibold text-slate-900">{s.title}</h2>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">{s.description}</p>

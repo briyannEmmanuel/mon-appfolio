@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db/client";
 import { assertAdmin } from "@/lib/auth/admin-guard";
+import { adminPathWithToast } from "@/lib/admin/toast";
 import { slugify, uniqueSlug } from "@/lib/slug";
 
 function parseTags(raw: string): string[] {
@@ -66,7 +67,7 @@ export async function createDesign(formData: FormData) {
   revalidatePath("/designs");
   revalidatePath("/");
   revalidatePath("/admin/designs");
-  redirect("/admin/designs");
+  redirect(adminPathWithToast("/admin/designs", "Design créé."));
 }
 
 export async function updateDesign(formData: FormData) {
@@ -122,7 +123,7 @@ export async function updateDesign(formData: FormData) {
   revalidatePath(`/designs/${slug}`);
   revalidatePath("/");
   revalidatePath("/admin/designs");
-  redirect("/admin/designs");
+  redirect(adminPathWithToast("/admin/designs", "Design mis à jour."));
 }
 
 export async function deleteDesign(formData: FormData) {
@@ -133,7 +134,7 @@ export async function deleteDesign(formData: FormData) {
   revalidatePath("/designs");
   revalidatePath("/");
   revalidatePath("/admin/designs");
-  redirect("/admin/designs");
+  redirect(adminPathWithToast("/admin/designs", "Design supprimé."));
 }
 
 function emptyToNull(s: string) {

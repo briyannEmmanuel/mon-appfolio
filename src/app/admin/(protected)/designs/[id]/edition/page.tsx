@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { deleteDesign, updateDesign } from "@/app/admin/(protected)/actions/designs";
+import { AdminFormActions } from "@/components/admin/AdminFormActions";
+import { AdminFormSection } from "@/components/admin/AdminFormSection";
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { jsonStringList } from "@/lib/json";
+import { adminInputClass, adminLabelClass } from "@/lib/admin/ui-classes";
 import { getDesignAdmin } from "@/lib/db/queries/admin";
 
 type Props = { params: Promise<{ id: string }> };
@@ -12,9 +16,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const d = await getDesignAdmin(id);
   return { title: d ? `Modifier · ${d.title}` : "Design" };
 }
-
-const field =
-  "mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-zinc-900";
 
 export default async function AdminEditDesignPage({ params }: Props) {
   const { id } = await params;
@@ -28,72 +29,94 @@ export default async function AdminEditDesignPage({ params }: Props) {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-zinc-900">Modifier le design</h1>
-      <form action={updateDesign} className="mt-8 max-w-2xl space-y-4">
+      <AdminPageHeader
+        title="Modifier le design"
+        description={
+          <>
+            {design.title} · <code className="admin-code">/designs/{design.slug}</code>
+          </>
+        }
+      />
+
+      <form action={updateDesign} className="mt-6 max-w-3xl space-y-5">
         <input type="hidden" name="id" value={design.id} />
-        <div>
-          <label htmlFor="title" className="block text-sm font-medium">
-            Titre *
-          </label>
-          <input id="title" name="title" required defaultValue={design.title} className={field} />
-        </div>
-        <div>
-          <label htmlFor="slug" className="block text-sm font-medium">
-            Slug *
-          </label>
-          <input id="slug" name="slug" required defaultValue={design.slug} className={field} />
-        </div>
-        <div>
-          <label htmlFor="description" className="block text-sm font-medium">
-            Description
-          </label>
-          <textarea id="description" name="description" rows={3} defaultValue={design.description ?? ""} className={field} />
-        </div>
-        <div>
-          <label htmlFor="tags" className="block text-sm font-medium">
-            Tags (virgules)
-          </label>
-          <input id="tags" name="tags" defaultValue={tags} className={field} />
-        </div>
-        <div>
-          <label htmlFor="imageLines" className="block text-sm font-medium">
-            Images (remplace la galerie)
-          </label>
-          <textarea id="imageLines" name="imageLines" rows={6} defaultValue={imageLines} className={field} />
-        </div>
-        <div className="flex items-center gap-2">
-          <input
-            id="published"
-            name="published"
-            type="checkbox"
-            defaultChecked={design.published}
-            className="rounded border-zinc-300"
-          />
-          <label htmlFor="published" className="text-sm">
-            Publié
-          </label>
-        </div>
-        <div>
-          <label htmlFor="order" className="block text-sm font-medium">
-            Ordre
-          </label>
-          <input id="order" name="order" type="number" defaultValue={design.order} className={field} />
-        </div>
-        <button type="submit" className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white">
-          Enregistrer
-        </button>
+
+        <AdminFormSection title="Informations générales">
+          <div>
+            <label htmlFor="title" className={adminLabelClass}>
+              Titre *
+            </label>
+            <input id="title" name="title" required defaultValue={design.title} className={adminInputClass} />
+          </div>
+          <div>
+            <label htmlFor="slug" className={adminLabelClass}>
+              Slug *
+            </label>
+            <input id="slug" name="slug" required defaultValue={design.slug} className={adminInputClass} />
+          </div>
+          <div>
+            <label htmlFor="description" className={adminLabelClass}>
+              Description
+            </label>
+            <textarea
+              id="description"
+              name="description"
+              rows={3}
+              defaultValue={design.description ?? ""}
+              className={adminInputClass}
+            />
+          </div>
+          <div>
+            <label htmlFor="tags" className={adminLabelClass}>
+              Tags (virgules)
+            </label>
+            <input id="tags" name="tags" defaultValue={tags} className={adminInputClass} />
+          </div>
+        </AdminFormSection>
+
+        <AdminFormSection title="Médias & publication" description="Remplace la galerie actuelle du design.">
+          <div>
+            <label htmlFor="imageLines" className={adminLabelClass}>
+              Images
+            </label>
+            <textarea id="imageLines" name="imageLines" rows={6} defaultValue={imageLines} className={adminInputClass} />
+          </div>
+          <div className="flex items-center gap-2">
+            <input
+              id="published"
+              name="published"
+              type="checkbox"
+              defaultChecked={design.published}
+              className="rounded border-sky-300"
+            />
+            <label htmlFor="published" className="text-sm text-slate-700">
+              Publié sur le site
+            </label>
+          </div>
+          <div>
+            <label htmlFor="order" className={adminLabelClass}>
+              Ordre
+            </label>
+            <input id="order" name="order" type="number" defaultValue={design.order} className={adminInputClass} />
+          </div>
+        </AdminFormSection>
+
+        <AdminFormActions>
+          <button type="submit" className="admin-btn-primary">
+            Enregistrer
+          </button>
+          <Link href="/admin/designs" className="admin-btn-secondary">
+            Annuler
+          </Link>
+        </AdminFormActions>
       </form>
-      <form action={deleteDesign} className="mt-8 border-t border-zinc-200 pt-8">
+
+      <form action={deleteDesign} className="mt-8 max-w-3xl border-t border-slate-200 pt-8">
         <input type="hidden" name="id" value={design.id} />
-        <button type="submit" className="text-sm font-medium text-red-600">
+        <button type="submit" className="admin-btn-danger">
           Supprimer ce design
         </button>
       </form>
-      <p className="mt-6">
-        <Link href="/admin/designs" className="text-sm text-zinc-600 underline">
-          ← Liste des designs
-        </Link>
-      </p>
     </div>
   );
 }

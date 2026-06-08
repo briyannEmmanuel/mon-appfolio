@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db/client";
 import { assertAdmin } from "@/lib/auth/admin-guard";
+import { adminPathWithToast } from "@/lib/admin/toast";
 import { slugify, uniqueSlug } from "@/lib/slug";
 
 function parseStack(raw: string): string[] {
@@ -71,7 +72,7 @@ export async function createProject(formData: FormData) {
   revalidatePath("/projets");
   revalidatePath("/");
   revalidatePath("/admin/projets");
-  redirect("/admin/projets");
+  redirect(adminPathWithToast("/admin/projets", "Projet créé."));
 }
 
 export async function updateProject(formData: FormData) {
@@ -135,7 +136,7 @@ export async function updateProject(formData: FormData) {
   revalidatePath(`/projets/${slug}`);
   revalidatePath("/");
   revalidatePath("/admin/projets");
-  redirect("/admin/projets");
+  redirect(adminPathWithToast("/admin/projets", "Projet mis à jour."));
 }
 
 export async function deleteProject(formData: FormData) {
@@ -146,7 +147,7 @@ export async function deleteProject(formData: FormData) {
   revalidatePath("/projets");
   revalidatePath("/");
   revalidatePath("/admin/projets");
-  redirect("/admin/projets");
+  redirect(adminPathWithToast("/admin/projets", "Projet supprimé."));
 }
 
 function emptyToNull(s: string) {

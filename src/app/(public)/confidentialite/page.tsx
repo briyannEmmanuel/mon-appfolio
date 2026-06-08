@@ -21,7 +21,6 @@ export default async function PrivacyPage() {
 
   return (
     <PublicPageShell
-      eyebrow={locale === "en" ? "Privacy" : "Confidentialité"}
       title={t.privacy.title}
       intro={
         body

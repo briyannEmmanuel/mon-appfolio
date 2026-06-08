@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db/client";
 import { assertAdmin } from "@/lib/auth/admin-guard";
+import { adminPathWithToast } from "@/lib/admin/toast";
 
 export async function createService(formData: FormData) {
   await assertAdmin();
@@ -22,7 +23,7 @@ export async function createService(formData: FormData) {
   });
   revalidatePath("/services");
   revalidatePath("/");
-  redirect("/admin/services");
+  redirect(adminPathWithToast("/admin/services", "Service ajouté."));
 }
 
 export async function updateService(formData: FormData) {
@@ -41,7 +42,7 @@ export async function updateService(formData: FormData) {
   });
   revalidatePath("/services");
   revalidatePath("/");
-  redirect("/admin/services");
+  redirect(adminPathWithToast("/admin/services", "Service enregistré."));
 }
 
 export async function deleteService(formData: FormData) {
@@ -51,5 +52,5 @@ export async function deleteService(formData: FormData) {
   await prisma.service.delete({ where: { id } });
   revalidatePath("/services");
   revalidatePath("/");
-  redirect("/admin/services");
+  redirect(adminPathWithToast("/admin/services", "Service supprimé."));
 }

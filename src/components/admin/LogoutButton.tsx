@@ -4,13 +4,12 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 type Props = {
-  /** En lg uniquement : bouton icône (sidebar repliée). Mobile garde le bouton pleine largeur. */
   collapseToIconOnDesktop?: boolean;
 };
 
 function iconSvg(loading: boolean) {
   if (loading) {
-    return <span className="h-4 w-4 animate-pulse rounded-full bg-emerald-400" />;
+    return <span className="h-4 w-4 animate-pulse rounded-full bg-slate-300" />;
   }
   return (
     <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
@@ -44,7 +43,7 @@ export function LogoutButton({ collapseToIconOnDesktop }: Props) {
       type="button"
       onClick={logout}
       disabled={loading}
-      className="w-full rounded-lg border border-zinc-300 px-3 py-2.5 text-left text-sm font-medium text-zinc-800 transition hover:bg-zinc-100 disabled:opacity-50"
+      className="admin-btn-secondary w-full justify-start disabled:opacity-50"
     >
       {loading ? "Déconnexion…" : "Déconnexion"}
     </button>
@@ -57,7 +56,7 @@ export function LogoutButton({ collapseToIconOnDesktop }: Props) {
       disabled={loading}
       title="Déconnexion"
       aria-label="Déconnexion"
-      className="mx-auto flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-300 text-zinc-700 transition hover:bg-zinc-100 disabled:opacity-50"
+      className="admin-btn-secondary mx-auto h-10 w-10 p-0 disabled:opacity-50"
     >
       {iconSvg(loading)}
     </button>
