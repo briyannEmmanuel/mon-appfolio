@@ -8,6 +8,7 @@ type Props = {
   href: string;
   iconHref: string;
   tone?: "sky" | "cyan" | "emerald" | "amber";
+  sparkline?: number[];
 };
 
 const toneClass: Record<NonNullable<Props["tone"]>, string> = {
@@ -17,20 +18,36 @@ const toneClass: Record<NonNullable<Props["tone"]>, string> = {
   amber: "admin-stat-card-icon--amber",
 };
 
-export function AdminStatCard({ value, label, hint, href, iconHref, tone = "sky" }: Props) {
+const defaultSpark = [40, 65, 45, 80, 55, 90, 70];
+
+export function AdminStatCard({
+  value,
+  label,
+  hint,
+  href,
+  iconHref,
+  tone = "sky",
+  sparkline = defaultSpark,
+}: Props) {
+  const max = Math.max(...sparkline, 1);
+
   return (
-    <Link href={href} className="admin-stat-card-enriched group">
-      <span className={`admin-stat-card-icon ${toneClass[tone]}`} aria-hidden>
-        <AdminNavIcon href={iconHref} className="h-5 w-5" />
-      </span>
-      <div className="min-w-0 flex-1">
-        <p className="admin-stat-value">{value}</p>
-        <p className="admin-stat-label">{label}</p>
-        {hint ? <p className="admin-stat-hint">{hint}</p> : null}
+    <Link href={href} className="admin-stat-card-enriched group h-full">
+      <div className="flex items-start gap-3">
+        <span className={`admin-stat-card-icon ${toneClass[tone]}`} aria-hidden>
+          <AdminNavIcon href={iconHref} className="h-5 w-5" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="admin-stat-value">{value}</p>
+          <p className="admin-stat-label">{label}</p>
+          {hint ? <p className="admin-stat-hint">{hint}</p> : null}
+        </div>
       </div>
-      <span className="admin-stat-card-arrow" aria-hidden>
-        →
-      </span>
+      <div className="admin-stat-sparkline" aria-hidden>
+        {sparkline.map((h, i) => (
+          <span key={i} style={{ height: `${Math.max(20, (h / max) * 100)}%` }} />
+        ))}
+      </div>
     </Link>
   );
 }

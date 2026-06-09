@@ -2,21 +2,31 @@
 
 import { Suspense, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { AdminCommandPalette, useAdminCommandPalette } from "@/components/admin/AdminCommandPalette";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { AdminToast } from "@/components/admin/AdminToast";
+import { AdminTopBar } from "@/components/admin/AdminTopBar";
+
+type Profile = {
+  name: string | null;
+  photoUrl: string | null;
+  title: string | null;
+};
 
 type Props = {
   children: React.ReactNode;
   unreadMessages?: number;
+  profile: Profile | null;
 };
 
 const STORAGE_KEY = "portefolio-admin-sidebar-collapsed";
 
-export function AdminShell({ children, unreadMessages = 0 }: Props) {
+function AdminShell({ children, unreadMessages = 0, profile }: Props) {
   const pathname = usePathname();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [desktopCollapsed, setDesktopCollapsed] = useState(false);
   const [prefsReady, setPrefsReady] = useState(false);
+  const { open, openPalette, closePalette } = useAdminCommandPalette();
 
   useEffect(() => {
     try {
@@ -56,8 +66,8 @@ export function AdminShell({ children, unreadMessages = 0 }: Props) {
     });
   }
 
-  const sidebarWidthLg = collapsed ? "lg:w-[4.5rem]" : "lg:w-64";
-  const mainMarginLg = collapsed ? "lg:ml-[4.5rem]" : "lg:ml-64";
+  const sidebarWidthLg = collapsed ? "lg:w-[4.5rem]" : "lg:w-[17rem]";
+  const mainWrapClass = collapsed ? "admin-main-wrap admin-main-wrap--collapsed" : "admin-main-wrap";
 
   return (
     <div className="admin-shell">
@@ -65,18 +75,7 @@ export function AdminShell({ children, unreadMessages = 0 }: Props) {
         <AdminToast />
       </Suspense>
 
-      <button
-        type="button"
-        onClick={() => setSidebarOpen(true)}
-        className="fixed top-4 left-4 z-[80] inline-flex rounded-lg border border-slate-200 bg-white p-2 text-slate-700 shadow-sm transition hover:bg-slate-50 lg:hidden"
-        aria-expanded={sidebarOpen}
-        aria-controls="admin-sidebar"
-        aria-label="Ouvrir le menu"
-      >
-        <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
+      <AdminCommandPalette open={open} onClose={closePalette} />
 
       {sidebarOpen ? (
         <button
@@ -90,13 +89,14 @@ export function AdminShell({ children, unreadMessages = 0 }: Props) {
       <aside
         id="admin-sidebar"
         className={
-          "admin-sidebar fixed top-0 bottom-0 left-0 z-[92] flex w-[min(18rem,88vw)] flex-col overflow-hidden shadow-lg transition-transform duration-200 ease-out lg:shadow-none lg:transition-[width] lg:duration-300 lg:ease-out " +
+          "admin-sidebar fixed top-0 bottom-0 left-0 z-[92] flex w-[min(18rem,88vw)] flex-col overflow-hidden transition-transform duration-200 ease-out lg:transition-[width] lg:duration-300 lg:ease-out " +
           sidebarWidthLg +
           " " +
           (sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0")
         }
       >
         <AdminSidebar
+          profile={profile}
           onNavigate={() => setSidebarOpen(false)}
           desktopCollapsed={collapsed}
           onToggleDesktopCollapse={toggleDesktopCollapse}
@@ -104,11 +104,13 @@ export function AdminShell({ children, unreadMessages = 0 }: Props) {
         />
       </aside>
 
-      <main
-        className={`min-h-screen overflow-y-auto overscroll-contain p-4 pt-16 md:p-6 md:pt-16 lg:p-8 lg:pt-8 lg:transition-[margin-left] lg:duration-300 lg:ease-out ${mainMarginLg} mx-auto w-full max-w-6xl`}
-      >
-        {children}
-      </main>
+      <div className={mainWrapClass}>
+        <AdminTopBar profile={profile} onOpenSidebar={() => setSidebarOpen(true)} onOpenCommand={openPalette} />
+        <main className="admin-main mx-auto w-full max-w-7xl">{children}</main>
+      </div>
     </div>
   );
 }
+
+export { AdminShell };
+export default AdminShell;

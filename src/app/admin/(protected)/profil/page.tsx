@@ -13,20 +13,21 @@ export default async function AdminProfilePage() {
 
   return (
     <div>
-      <AdminPageHeader
-        title="Profil"
-        description="Ces informations alimentent l’accueil, le pied de page et la page contact."
-      />
+      <AdminPageHeader description="Complétez votre profil étape par étape — aperçu en direct à gauche." />
       <AdminProfileForm
         action={updateProfile}
         defaults={{
           name: profile?.name ?? "",
           title: profile?.title ?? "",
           bio: profile?.bio ?? "",
+          valuesText: profile?.valuesText ?? "",
+          workMethod: profile?.workMethod ?? "",
           photoUrl: profile?.photoUrl ?? "",
           email: profile?.email ?? "",
           linkedin: profile?.linkedin ?? "",
           github: profile?.github ?? "",
+          behance: profile?.behance ?? "",
+          dribbble: profile?.dribbble ?? "",
         }}
       />
     </div>

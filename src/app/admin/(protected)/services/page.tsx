@@ -1,79 +1,117 @@
 import type { Metadata } from "next";
-import { createService, deleteService, updateService } from "@/app/admin/(protected)/actions/services";
+import Link from "next/link";
+import { createService } from "@/app/admin/(protected)/actions/services";
+import { AdminEmptyState } from "@/components/admin/AdminEmptyState";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
+import { AdminServicesBoard } from "@/components/admin/AdminServicesBoard";
 import { listServicesAdmin } from "@/lib/db/queries/admin";
+import { adminInputClass, adminLabelClass } from "@/lib/admin/ui-classes";
 
 export const metadata: Metadata = {
   title: "Services (admin)",
 };
 
-const field =
-  "admin-input";
+type Props = { searchParams: Promise<{ add?: string }> };
 
-export default async function AdminServicesPage() {
+export default async function AdminServicesPage({ searchParams }: Props) {
+  const { add: addParam } = await searchParams;
+  const showAddForm = addParam === "1";
   const services = await listServicesAdmin();
 
   return (
     <div>
       <AdminPageHeader
-        title="Services"
-        description="Offres affichées sur la page Services du site public."
+        description="Organisez vos offres comme elles apparaissent sur la page Services."
+        action={
+          showAddForm ? (
+            <Link href="/admin/services" className="admin-btn-secondary">
+              Annuler
+            </Link>
+          ) : (
+            <Link href="/admin/services?add=1" className="admin-btn-primary">
+              + Ajouter
+            </Link>
+          )
+        }
       />
 
-      <form action={createService} className="admin-card mt-6 max-w-2xl space-y-4 p-6">
-        <h2 className="admin-section-title">Ajouter un service</h2>
-        <div>
-          <label htmlFor="title" className="block text-sm font-medium">
-            Titre *
-          </label>
-          <input id="title" name="title" required className={field} />
-        </div>
-        <div>
-          <label htmlFor="description" className="block text-sm font-medium">
-            Description *
-          </label>
-          <textarea id="description" name="description" required rows={4} className={field} />
-        </div>
-        <button type="submit" className="admin-btn-primary">
-          Ajouter
-        </button>
-      </form>
-
-      <ul className="mt-10 admin-list-divider divide-y admin-card">
-        {services.length === 0 ? (
-          <li className="p-6 text-sm text-slate-500">Aucun service.</li>
+      <div className="mt-6 space-y-6">
+        {showAddForm ? (
+          <section className="admin-glass-card overflow-hidden">
+            <div className="admin-card-header">
+              <h2 className="admin-section-title">Nouveau service</h2>
+              <p className="admin-form-section-desc mt-1">
+                Il apparaîtra sous forme de carte sur votre page Services publique.
+              </p>
+            </div>
+            <form action={createService} className="space-y-5 p-5 pt-0">
+              <div>
+                <label htmlFor="service-new-title" className={adminLabelClass}>
+                  Titre
+                </label>
+                <input
+                  id="service-new-title"
+                  name="title"
+                  required
+                  placeholder="Ex. Développement web"
+                  className={adminInputClass}
+                  autoFocus
+                />
+              </div>
+              <div>
+                <label htmlFor="service-new-description" className={adminLabelClass}>
+                  Description
+                </label>
+                <textarea
+                  id="service-new-description"
+                  name="description"
+                  required
+                  rows={4}
+                  placeholder="Décrivez brièvement cette offre…"
+                  className={adminInputClass}
+                />
+              </div>
+              <div className="flex flex-wrap gap-2 pt-1">
+                <button type="submit" className="admin-btn-primary">
+                  Ajouter
+                </button>
+                <Link href="/admin/services" className="admin-btn-secondary">
+                  Annuler
+                </Link>
+              </div>
+            </form>
+          </section>
+        ) : services.length === 0 ? (
+          <section className="admin-glass-card overflow-hidden">
+            <AdminEmptyState
+              title="Aucun service"
+              description="Ajoutez votre première offre pour alimenter la page Services."
+              action={
+                <Link href="/admin/services?add=1" className="admin-btn-primary">
+                  + Ajouter
+                </Link>
+              }
+            />
+          </section>
         ) : (
-          services.map((s) => (
-            <li key={s.id} className="p-4">
-              <form action={updateService} className="space-y-3">
-                <input type="hidden" name="id" value={s.id} />
-                <div className="grid gap-3 md:grid-cols-[1fr_110px]">
-                  <div>
-                    <label className="block text-xs font-medium text-slate-600">Titre</label>
-                    <input name="title" defaultValue={s.title} required className={field} />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-medium text-slate-600">Ordre</label>
-                    <input name="order" type="number" defaultValue={s.order} className={field} />
-                  </div>
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-slate-600">Description</label>
-                  <textarea name="description" defaultValue={s.description} required rows={3} className={field} />
-                </div>
-                <div className="flex items-center gap-4">
-                  <button type="submit" className="admin-link-action">
-                    Enregistrer
-                  </button>
-                  <button formAction={deleteService} type="submit" className="text-sm text-red-600">
-                    Supprimer
-                  </button>
-                </div>
-              </form>
-            </li>
-          ))
+          <section className="admin-glass-card overflow-hidden">
+            <div className="admin-card-header flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="admin-section-title">Services</h2>
+                <p className="admin-form-section-desc mt-1">
+                  Affichage miroir de la page Services — cartes en grille
+                </p>
+              </div>
+              <span className="admin-count-badge">
+                {services.length} au total
+              </span>
+            </div>
+            <div className="p-4 pt-0">
+              <AdminServicesBoard services={services} />
+            </div>
+          </section>
         )}
-      </ul>
+      </div>
     </div>
   );
 }

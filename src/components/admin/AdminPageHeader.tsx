@@ -1,19 +1,25 @@
 import type { ReactNode } from "react";
-import { adminPageIntroClass, adminPageTitleClass } from "@/lib/admin/ui-classes";
+import { adminPageIntroClass } from "@/lib/admin/ui-classes";
 
 type Props = {
-  title: string;
+  /** Conservé pour compatibilité ; le titre est affiché dans le fil d'Ariane. */
+  title?: string;
   description?: ReactNode;
   action?: ReactNode;
 };
 
-export function AdminPageHeader({ title, description, action }: Props) {
+export function AdminPageHeader({ description, action }: Props) {
+  if (!description && !action) return null;
+
   return (
     <header className="admin-page-header">
-      <div className="min-w-0">
-        <h1 className={adminPageTitleClass}>{title}</h1>
-        {description ? <p className={adminPageIntroClass}>{description}</p> : null}
-      </div>
+      {description ? (
+        <div className="min-w-0">
+          <p className={adminPageIntroClass}>{description}</p>
+        </div>
+      ) : (
+        <div className="min-w-0" />
+      )}
       {action ? <div className="shrink-0">{action}</div> : null}
     </header>
   );

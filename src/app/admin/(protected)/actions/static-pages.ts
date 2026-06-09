@@ -22,5 +22,5 @@ export async function updateStaticPage(formData: FormData) {
     update: { bodyFr, bodyEn },
   });
   revalidatePath(slug === "mentions-legales" ? "/mentions-legales" : "/confidentialite");
-  redirect(adminPathWithToast("/admin/pages-legales", "Page enregistrée."));
+  redirect(adminPathWithToast(`/admin/pages-legales?page=${slug}`, "Page enregistrée."));
 }

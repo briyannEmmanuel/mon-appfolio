@@ -6,17 +6,7 @@ import { prisma } from "@/lib/db/client";
 import { assertAdmin } from "@/lib/auth/admin-guard";
 import { adminPathWithToast } from "@/lib/admin/toast";
 
-export async function setActiveCv(formData: FormData) {
-  await assertAdmin();
-
-  const fileUrl = String(formData.get("fileUrl") ?? "").trim();
-  const fileName = String(formData.get("fileName") ?? "").trim();
-  const version = String(formData.get("version") ?? "").trim();
-
-  if (!fileUrl || !fileName) {
-    throw new Error("URL du fichier et nom de téléchargement obligatoires.");
-  }
-
+async function upsertActiveCv(fileUrl: string, fileName: string, version: string) {
   await prisma.$transaction([
     prisma.cvFile.updateMany({ data: { isActive: false } }),
     prisma.cvFile.create({
@@ -32,6 +22,25 @@ export async function setActiveCv(formData: FormData) {
   revalidatePath("/cv");
   revalidatePath("/");
   revalidatePath("/admin/cv");
+}
+
+export async function persistActiveCv(formData: FormData) {
+  await assertAdmin();
+
+  const fileUrl = String(formData.get("fileUrl") ?? "").trim();
+  const fileName = String(formData.get("fileName") ?? "").trim();
+  const version = String(formData.get("version") ?? "").trim();
+
+  if (!fileUrl || !fileName) {
+    throw new Error("URL du fichier et nom de téléchargement obligatoires.");
+  }
+
+  await upsertActiveCv(fileUrl, fileName, version);
+  return { ok: true as const };
+}
+
+export async function setActiveCv(formData: FormData) {
+  await persistActiveCv(formData);
   redirect(adminPathWithToast("/admin/cv", "CV actif mis à jour."));
 }
 

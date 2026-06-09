@@ -64,3 +64,28 @@ export function getAdminPageTitle(pathname: string): string {
   if (pathname.includes("/edition")) return "Édition";
   return "Administration";
 }
+
+export function getAdminBreadcrumbs(pathname: string): { href: string; label: string }[] {
+  const crumbs: { href: string; label: string }[] = [{ href: "/admin", label: "Atelier" }];
+  if (pathname === "/admin") return crumbs;
+
+  for (const item of ADMIN_NAV) {
+    if (item.href === "/admin") continue;
+    if (pathname === item.href || pathname.startsWith(`${item.href}/`)) {
+      crumbs.push({ href: item.href, label: item.label });
+      if (pathname !== item.href) {
+        if (pathname.includes("/nouveau")) crumbs.push({ href: pathname, label: "Nouveau" });
+        else if (pathname.includes("/edition")) crumbs.push({ href: pathname, label: "Édition" });
+      }
+      break;
+    }
+  }
+  return crumbs;
+}
+
+export const ADMIN_COMMAND_ITEMS = [
+  ...ADMIN_NAV.map((item) => ({ href: item.href, label: item.label, group: "Navigation" as const })),
+  { href: "/admin/projets/nouveau", label: "Nouveau projet", group: "Actions" as const },
+  { href: "/admin/designs/nouveau", label: "Nouveau design", group: "Actions" as const },
+  { href: "/", label: "Voir le site public", group: "Actions" as const },
+];

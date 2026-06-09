@@ -1,72 +1,55 @@
 import type { Metadata } from "next";
-import { updateStaticPage } from "@/app/admin/(protected)/actions/static-pages";
+import Link from "next/link";
+import { AdminLegalPageForm } from "@/components/admin/AdminLegalPageForm";
 import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { listStaticPagesAdmin } from "@/lib/db/queries/admin";
+import { LEGAL_PAGE_OPTIONS, normalizeLegalPageSlug } from "@/lib/admin/legal-pages";
 
 export const metadata: Metadata = {
   title: "Pages légales (admin)",
 };
 
-const field =
-  "admin-input font-mono text-sm";
+type Props = { searchParams: Promise<{ page?: string }> };
 
-const LABELS: Record<string, string> = {
-  "mentions-legales": "Mentions légales",
-  confidentialite: "Politique de confidentialité",
-};
-
-export default async function AdminLegalPagesPage() {
+export default async function AdminLegalPagesPage({ searchParams }: Props) {
+  const { page: pageParam } = await searchParams;
+  const activeSlug = normalizeLegalPageSlug(pageParam);
   const pages = await listStaticPagesAdmin();
   const bySlug = Object.fromEntries(pages.map((p) => [p.slug, p]));
 
-  const slugs = ["mentions-legales", "confidentialite"] as const;
-
   return (
     <div>
-      <AdminPageHeader
-        title="Pages légales"
-        description="Texte affiché sur le site public. Séparez les paragraphes par une ligne vide. Versions français et anglais."
-      />
+      <AdminPageHeader description="Éditez le contenu bilingue affiché sur vos pages légales publiques." />
 
-      <div className="mt-6 space-y-8">
-        {slugs.map((slug) => {
-          const row = bySlug[slug];
-          return (
-            <form key={slug} action={updateStaticPage} className="max-w-4xl space-y-4 admin-card p-6">
-              <input type="hidden" name="slug" value={slug} />
-              <h2 className="text-lg font-semibold text-slate-900">{LABELS[slug] ?? slug}</h2>
-              <div>
-                <label htmlFor={`${slug}-fr`} className="block text-sm font-medium">
-                  Contenu (français)
-                </label>
-                <textarea
-                  id={`${slug}-fr`}
-                  name="bodyFr"
-                  rows={14}
-                  className={field}
-                  defaultValue={row?.bodyFr ?? ""}
-                  placeholder={"Paragraphe 1\n\nParagraphe 2"}
-                />
-              </div>
-              <div>
-                <label htmlFor={`${slug}-en`} className="block text-sm font-medium">
-                  Content (English)
-                </label>
-                <textarea
-                  id={`${slug}-en`}
-                  name="bodyEn"
-                  rows={14}
-                  className={field}
-                  defaultValue={row?.bodyEn ?? ""}
-                  placeholder={"Paragraph 1\n\nParagraph 2"}
-                />
-              </div>
-              <button type="submit" className="admin-btn-primary">
-                Enregistrer « {LABELS[slug] ?? slug} »
-              </button>
-            </form>
-          );
-        })}
+      <div className="mt-6 space-y-6">
+        <nav className="admin-legal-nav" aria-label="Pages légales">
+          {LEGAL_PAGE_OPTIONS.map((option) => {
+            const row = bySlug[option.slug];
+            const frFilled = (row?.bodyFr ?? "").trim().length > 0;
+            const enFilled = (row?.bodyEn ?? "").trim().length > 0;
+            const isActive = option.slug === activeSlug;
+
+            return (
+              <Link
+                key={option.slug}
+                href={`/admin/pages-legales?page=${option.slug}`}
+                className={`admin-legal-nav-item${isActive ? " admin-legal-nav-item--active" : ""}`}
+                aria-current={isActive ? "page" : undefined}
+              >
+                <span className="admin-legal-nav-label">{option.label}</span>
+                <span className="admin-legal-nav-path">{option.publicPath}</span>
+                <span className="admin-legal-nav-badges">
+                  <span className={`admin-legal-nav-badge${frFilled ? " admin-legal-nav-badge--filled" : ""}`}>FR</span>
+                  <span className={`admin-legal-nav-badge${enFilled ? " admin-legal-nav-badge--filled" : ""}`}>EN</span>
+                </span>
+              </Link>
+            );
+          })}
+        </nav>
+
+        <section className="admin-glass-card overflow-hidden">
+          <AdminLegalPageForm slug={activeSlug} row={bySlug[activeSlug] ?? null} />
+        </section>
       </div>
     </div>
   );

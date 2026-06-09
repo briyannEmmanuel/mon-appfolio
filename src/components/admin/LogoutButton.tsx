@@ -5,11 +5,12 @@ import { useState } from "react";
 
 type Props = {
   collapseToIconOnDesktop?: boolean;
+  variant?: "light" | "dark";
 };
 
 function iconSvg(loading: boolean) {
   if (loading) {
-    return <span className="h-4 w-4 animate-pulse rounded-full bg-slate-300" />;
+    return <span className="h-4 w-4 animate-pulse rounded-full bg-slate-400" />;
   }
   return (
     <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
@@ -23,9 +24,10 @@ function iconSvg(loading: boolean) {
   );
 }
 
-export function LogoutButton({ collapseToIconOnDesktop }: Props) {
+export function LogoutButton({ collapseToIconOnDesktop, variant = "light" }: Props) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const isDark = variant === "dark";
 
   async function logout() {
     setLoading(true);
@@ -38,13 +40,16 @@ export function LogoutButton({ collapseToIconOnDesktop }: Props) {
     }
   }
 
+  const btnClass = isDark
+    ? "admin-btn-ghost admin-btn-ghost--danger w-full justify-start disabled:opacity-50"
+    : "admin-btn-secondary w-full justify-start disabled:opacity-50";
+
+  const iconBtnClass = isDark
+    ? "admin-btn-ghost admin-btn-ghost--danger mx-auto h-10 w-10 p-0 disabled:opacity-50"
+    : "admin-btn-secondary mx-auto h-10 w-10 p-0 disabled:opacity-50";
+
   const fullBtn = (
-    <button
-      type="button"
-      onClick={logout}
-      disabled={loading}
-      className="admin-btn-secondary w-full justify-start disabled:opacity-50"
-    >
+    <button type="button" onClick={logout} disabled={loading} className={btnClass}>
       {loading ? "Déconnexion…" : "Déconnexion"}
     </button>
   );
@@ -56,7 +61,7 @@ export function LogoutButton({ collapseToIconOnDesktop }: Props) {
       disabled={loading}
       title="Déconnexion"
       aria-label="Déconnexion"
-      className="admin-btn-secondary mx-auto h-10 w-10 p-0 disabled:opacity-50"
+      className={iconBtnClass}
     >
       {iconSvg(loading)}
     </button>

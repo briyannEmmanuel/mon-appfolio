@@ -5,7 +5,6 @@ export const adminLabelClass = "admin-label";
 export const adminCardClass = "admin-card";
 export const adminBtnPrimaryClass = "admin-btn-primary";
 export const adminBtnSecondaryClass = "admin-btn-secondary";
-export const adminPageTitleClass = "admin-page-title";
 export const adminPageIntroClass = "admin-page-intro";
 export const adminTableWrapClass = "admin-table-wrap";
 export const adminLinkActionClass = "admin-link-action";

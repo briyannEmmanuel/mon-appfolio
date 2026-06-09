@@ -61,9 +61,10 @@ function AdminToastInner() {
   if (!message) return null;
 
   return (
-    <div className={toastClass(type)} role="status" aria-live="polite">
+    <div className={`${toastClass(type)} relative overflow-hidden`} role="status" aria-live="polite">
       {toastIcon(type)}
       <span>{message}</span>
+      <span className="admin-toast-progress" aria-hidden />
     </div>
   );
 }
